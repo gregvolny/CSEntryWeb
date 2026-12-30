@@ -395,7 +395,7 @@ class CSProWasmService {
     /**
      * Load an application for a session (files provided via request)
      */
-    async loadApplication(sessionId, pffContent, applicationFiles, appName = null) {
+    async loadApplication(sessionId, pffContent, applicationFiles, appName = null, pffFileName = null) {
         const session = this.getSession(sessionId);
         if (!session) {
             throw new Error(`Session not found: ${sessionId}`);
@@ -415,6 +415,10 @@ class CSProWasmService {
             // Find the .pen file to determine the application directory
             let penFilePath = null;
             
+            // Extract base name from pffFileName if provided (e.g., "Menu/Menu.pff" -> "Menu")
+            const pffBaseName = pffFileName ? path.basename(pffFileName, '.pff') : null;
+            console.log(`[CSProWasmService] Looking for pen file matching PFF: ${pffFileName}, basename: ${pffBaseName}`);
+            
             // Write all application files and find the .pen file
             for (const [filename, content] of Object.entries(applicationFiles)) {
                 const filePath = `${appDir}/${filename}`;
@@ -432,9 +436,22 @@ class CSProWasmService {
                 }
                 console.log(`[CSProWasmService] Wrote file: ${filePath}`);
                 
-                // Track the .pen file location (but not Login.pen or Menu.pen)
-                if (filename.endsWith('.pen') && !filename.includes('Login') && !filename.includes('Menu')) {
-                    penFilePath = filePath;
+                // Track pen file that corresponds to the selected PFF
+                if (filename.endsWith('.pen')) {
+                    // Extract the base name without extension
+                    const penBaseName = path.basename(filename, '.pen');
+                    
+                    // If pffBaseName is provided, match against it; otherwise take first pen file
+                    if (pffBaseName) {
+                        if (penBaseName === pffBaseName && !penFilePath) {
+                            penFilePath = filePath;
+                            console.log(`[CSProWasmService] Tracking .pen file: ${penFilePath} (matches PFF basename: ${pffBaseName})`);
+                        }
+                    } else if (!penFilePath) {
+                        // No pffBaseName provided, use first pen file found
+                        penFilePath = filePath;
+                        console.log(`[CSProWasmService] Tracking .pen file: ${penFilePath} (no PFF specified, using first pen)`);
+                    }
                 }
             }
             
@@ -451,44 +468,30 @@ class CSProWasmService {
             let processedPff = pffContent;
             
             // Determine the working directory for the application
-            // Heuristic: Try to match PFF Application path with actual .pen file location
+            // Use the directory where the .pen file is located
             let workingDir = appDir;
             
             if (penFilePath) {
-                const appMatch = pffContent.match(/^Application=(.*)$/m);
-                if (appMatch) {
-                    let pffAppPath = appMatch[1].trim().replace(/\\/g, '/');
-                    // Strip leading ./
-                    if (pffAppPath.startsWith('./')) pffAppPath = pffAppPath.substring(2);
-                    
-                    // Check if penFilePath ends with pffAppPath
-                    // e.g. penFilePath = /sess/Source/App.pen, pffAppPath = Source/App.pen
-                    if (penFilePath.endsWith(pffAppPath)) {
-                        const suffixLen = pffAppPath.length;
-                        const prefixLen = penFilePath.length - suffixLen;
-                        // Check for slash separator or exact match
-                        if (prefixLen > 0 && penFilePath[prefixLen-1] === '/') {
-                             workingDir = penFilePath.substring(0, prefixLen - 1);
-                        } else if (prefixLen === 0) {
-                             // Exact match (unlikely as penFilePath is absolute)
-                        }
-                        console.log(`[CSProWasmService] Deduced workingDir from PFF path: ${workingDir}`);
-                    } else {
-                        // Fallback: If pffAppPath is just filename, put PFF in same dir as PEN
-                        const pffAppName = pffAppPath.split('/').pop();
-                        const penFileName = penFilePath.split('/').pop();
-                        
-                        if (pffAppName === penFileName) {
-                            workingDir = path.dirname(penFilePath).replace(/\\/g, '/');
-                            console.log(`[CSProWasmService] Deduced workingDir (colocated): ${workingDir}`);
-                        }
-                    }
-                }
+                // Set working directory to where the pen file is located
+                workingDir = path.dirname(penFilePath).replace(/\\/g, '/');
+                console.log(`[CSProWasmService] Working directory set to pen file location: ${workingDir}`);
             }
             
-            // Replace ALL path-like entries with absolute paths
-            // This handles: Application, InputData, OutputData, ExternalFiles, Paradata, OnExit, etc.
-            const pathKeys = ['Application', 'AppFile', 'InputData', 'OutputData', 'ExternalFiles', 'Paradata', 'OnExit', 'CommonStore', 'ParadataConcat'];
+            // Replace the Application= path to point to the actual .pen file location
+            // The C++ code will automatically replace .ent with .pen when loading
+            const appMatch = pffContent.match(/^Application=(.*)$/m);
+            if (appMatch && penFilePath) {
+                // Extract just the base name without extension from the pen file
+                const penBaseName = path.basename(penFilePath, '.pen');
+                // Construct the .ent path that the PFF should reference
+                const entPath = path.join(path.dirname(penFilePath), penBaseName + '.ent').replace(/\\/g, '/');
+                console.log(`[CSProWasmService] Rewriting Application path to match .pen file location: ${entPath}`);
+                processedPff = processedPff.replace(/^Application=.*$/m, `Application=${entPath}`);
+            }
+            
+            // Replace ALL other path-like entries with absolute paths
+            // This handles: InputData, OutputData, ExternalFiles, Paradata, OnExit, etc.
+            const pathKeys = ['InputData', 'OutputData', 'ExternalFiles', 'Paradata', 'OnExit', 'CommonStore', 'ParadataConcat'];
             
             for (const key of pathKeys) {
                 // Pattern: Key=.\path or Key=..\path or Key=path (relative)
@@ -1816,8 +1819,9 @@ class CSProWasmService {
                         const ext = path.extname(entry).toLowerCase();
                         const isDataFile = ['.csdb', '.log', '.not', '.dat', '.txt', '.lst'].includes(ext) || 
                                            entry.endsWith('.csdb.log'); // Special case for CSDB log
+                        const isAppFile = ['.pen', '.ent', '.dcf', '.pff', '.qsf', '.msg', '.res'].includes(ext);
                         
-                        if (isDataFile) {
+                        if (isDataFile || isAppFile) {
                             // Read from Server
                             const content = fs.readFileSync(fullServerPath);
                             

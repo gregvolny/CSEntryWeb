@@ -20,7 +20,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 3002;
+const PORT = process.env.PORT || 3003;
 const HOST = process.env.HOST || '0.0.0.0';  // Listen on all interfaces by default
 
 // Check if JSPI is available (requires --experimental-wasm-jspi flag)
@@ -163,12 +163,38 @@ app.get('/api/applications', (req, res) => {
             .filter(dirent => dirent.isDirectory())
             .map(dirent => {
                 const appPath = path.join(appsDir, dirent.name);
-                const pffFiles = fs.readdirSync(appPath)
-                    .filter(f => f.endsWith('.pff'));
+                
+                // Recursively find all PFF files
+                const findPffFiles = (dir, basePath = '') => {
+                    const pffFiles = [];
+                    try {
+                        const entries = fs.readdirSync(dir, { withFileTypes: true });
+                        for (const entry of entries) {
+                            const fullPath = path.join(dir, entry.name);
+                            const relativePath = basePath ? `${basePath}/${entry.name}` : entry.name;
+                            
+                            if (entry.isDirectory()) {
+                                pffFiles.push(...findPffFiles(fullPath, relativePath));
+                            } else if (entry.name.toLowerCase().endsWith('.pff')) {
+                                pffFiles.push(relativePath);
+                            }
+                        }
+                    } catch (err) {
+                        console.error(`Error reading directory ${dir}:`, err);
+                    }
+                    return pffFiles;
+                };
+                
+                const allPffFiles = findPffFiles(appPath);
+                
+                // Prioritize Menu PFF files
+                const menuPff = allPffFiles.find(f => f.toLowerCase().includes('menu/'));
+                const mainPff = menuPff || allPffFiles[0] || null;
                 
                 return {
                     name: dirent.name,
-                    pffFiles
+                    pffFiles: allPffFiles,
+                    mainPff: mainPff
                 };
             });
         
@@ -225,13 +251,16 @@ app.get('/api/applications/:name/files', (req, res) => {
         
         readFilesRecursively(appDir);
         
-        // Find the first PFF file as the main entry point
-        const pffFile = Object.keys(files).find(f => f.toLowerCase().endsWith('.pff'));
+        // Find PFF files, prioritize Menu PFF
+        const pffFiles = Object.keys(files).filter(f => f.toLowerCase().endsWith('.pff'));
+        const menuPff = pffFiles.find(f => f.toLowerCase().includes('menu/'));
+        const mainPff = menuPff || pffFiles[0] || null;
         
         res.json({
             success: true,
             name: appName,
-            pffFile: pffFile || null,
+            pffFile: mainPff,
+            pffFiles: pffFiles,
             files: files
         });
     } catch (error) {

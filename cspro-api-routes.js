@@ -171,7 +171,7 @@ router.get('/session/:sessionId/status', async (req, res) => {
  */
 router.post('/session/:sessionId/load', async (req, res) => {
     const { sessionId } = req.params;
-    const { pffContent, applicationFiles, appName } = req.body;
+    const { pffContent, applicationFiles, appName, pffFileName } = req.body;
 
     if (!pffContent) {
         return res.status(400).json({
@@ -185,7 +185,8 @@ router.post('/session/:sessionId/load', async (req, res) => {
             sessionId,
             pffContent,
             applicationFiles || {},
-            appName
+            appName,
+            pffFileName
         );
         res.json(result);
     } catch (error) {
