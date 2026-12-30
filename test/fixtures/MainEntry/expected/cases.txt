@@ -1,0 +1,79 @@
+start: Application=MainEntry.pen, StartMode=Add, Parameter=add-frame
+add-frame | L0 preproc mode=1 key=[] currentkey=[                        ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+add-frame | L1 preproc key=[] currentkey=[                        ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+add-frame |   at ID_DEP occurrence 1
+add-frame |   at ID_COM occurrence 1
+add-frame |   at ID_SECCOM occurrence 1
+add-frame |   at ID_CLUSTER occurrence 1
+add-frame |   at SF_NAME occurrence 1
+add-frame |   at SF_HOUSEHOLDS occurrence 1
+add-frame | L1 postproc key=[] currentkey=[050012SEC000000500000046] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] SF_NAME=[Cluster 46] SF_HOUSEHOLDS=0 L_HHCODE=[]
+add-frame | L0 postproc key=[] currentkey=[                        ] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=add-listing
+add-listing | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[]
+add-listing | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+add-listing |   at L_HHCODE occurrence 1
+add-listing |   at L_CLUSTER occurrence 1
+add-listing |   at L_STATUS occurrence 1
+add-listing |   at L_HEAD_NAME occurrence 1
+add-listing |   at LV_DATE occurrence 1
+add-listing |   at LV_RESULT occurrence 1
+add-listing |   at LV_DATE occurrence 2
+add-listing |   at LV_RESULT occurrence 2
+add-listing |   at LV_DATE occurrence 3
+add-listing | L3 preproc member 1 LM_LINE=notappl of L_HHCODE=[HH00000005] currentkey=[HH00000005]
+add-listing |   at LM_LINE occurrence 1
+add-listing |   at LM_NAME occurrence 1
+add-listing |   at LM_AGE occurrence 1
+add-listing | L3 postproc LM_LINE=1 LM_NAME=[Member 1 of HH00000005] LM_AGE=21
+add-listing | L3 preproc member 2 LM_LINE=notappl of L_HHCODE=[HH00000005] currentkey=[HH00000005]
+add-listing |   at LM_LINE occurrence 1
+add-listing |   at LM_NAME occurrence 1
+add-listing |   at LM_AGE occurrence 1
+add-listing | L3 postproc LM_LINE=2 LM_NAME=[Member 2 of HH00000005] LM_AGE=22
+add-listing | L3 endlevel after 2 members
+add-listing | L2 postproc key=[] currentkey=[HH00000005] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000005] L_HEAD_NAME=[Head of HH00000005] members=2
+add-listing | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 4>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=move-outside
+move-outside | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 5>] label=[] partial=0 key(frame)=[] key(listing)=[]
+move-outside | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 5>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+move-outside |   at L_HHCODE occurrence 1
+move-outside |   at L_CLUSTER occurrence 1
+move-outside |   at L_STATUS occurrence 1
+move-outside |   at L_HEAD_NAME occurrence 1
+move-outside |   move to SF_NAME
+move-outside |   system message 10118: The field SF_NAME is on level 'SAMPLING_FRAME_LEVEL', which is not part of the case being entered (a case of level 'LISTING_LEVEL')
+move-outside |   after the move
+move-outside |   at LV_DATE occurrence 1
+move-outside | L3 endlevel after 0 members
+move-outside | L2 postproc key=[] currentkey=[HH00000009] uuid=[<uuid 5>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000009] L_HEAD_NAME=[Head of HH00000009] members=0
+move-outside | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 6>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Modify;HH00000009, StartLevel=LISTING_LEVEL, Parameter=modify-listing
+modify-listing | L0 preproc mode=2 key=[HH00000009] currentkey=[          ] uuid=[<uuid 7>] label=[] partial=0 key(frame)=[] key(listing)=[HH00000009]
+modify-listing | L2 preproc key=[HH00000009] currentkey=[HH00000009] uuid=[<uuid 7>] label=[] partial=0 key(frame)=[] key(listing)=[HH00000009] L_HHCODE=[HH00000009] frame ID_CLUSTER=notappl SF_NAME=[]
+modify-listing |   at L_HHCODE occurrence 1
+modify-listing |   at L_CLUSTER occurrence 1
+modify-listing |   at L_STATUS occurrence 1
+modify-listing |   at L_HEAD_NAME occurrence 1
+modify-listing |   at LV_DATE occurrence 1
+modify-listing | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 8>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Modify;050012SEC000000500000046, StartLevel=SAMPLING_FRAME_LEVEL, Parameter=modify-frame
+modify-frame | L0 preproc mode=2 key=[050012SEC000000500000046] currentkey=[                        ] uuid=[<uuid 9>] label=[] partial=0 key(frame)=[050012SEC000000500000046] key(listing)=[]
+modify-frame | L1 preproc key=[050012SEC000000500000046] currentkey=[050012SEC000000500000046] uuid=[<uuid 9>] label=[] partial=0 key(frame)=[050012SEC000000500000046] key(listing)=[]
+modify-frame |   at ID_DEP occurrence 1
+modify-frame |   at ID_COM occurrence 1
+modify-frame |   at ID_SECCOM occurrence 1
+modify-frame |   at ID_CLUSTER occurrence 1
+modify-frame |   at SF_NAME occurrence 1
+modify-frame |   at SF_HOUSEHOLDS occurrence 1
+modify-frame | L1 postproc key=[050012SEC000000500000046] currentkey=[050012SEC000000500000046] uuid=[<uuid 9>] label=[] partial=0 key(frame)=[050012SEC000000500000046] key(listing)=[] SF_NAME=[Cluster 46 (modified)] SF_HOUSEHOLDS=0 L_HHCODE=[]
+modify-frame | L0 postproc key=[] currentkey=[                        ] uuid=[<uuid 10>] label=[] partial=0 key(frame)=[] key(listing)=[]
+cases:
+case 050012SEC000000500000046 of level 1
+  level 1: id_dep=5, id_com=12, id_seccom=SEC0000005, id_cluster=46 | sampling_frame_rec sf_name=Cluster 46 (modified), sf_households=0
+case HH00000005 of level 2
+  level 2: l_hhcode=HH00000005 | listing_rec l_cluster=47, l_status=1, l_head_name=Head of HH00000005 | listing_visit_rec[1] lv_date=20261011, lv_result=1 | listing_visit_rec[2] lv_date=20261012, lv_result=2
+    level 3: lm_line=1 | listing_member_rec lm_name=Member 1 of HH00000005, lm_age=21
+    level 3: lm_line=2 | listing_member_rec lm_name=Member 2 of HH00000005, lm_age=22
+case HH00000009 of level 2
+  level 2: l_hhcode=HH00000009 | listing_rec l_cluster=51, l_status=1, l_head_name=Head of HH00000009 (modified)

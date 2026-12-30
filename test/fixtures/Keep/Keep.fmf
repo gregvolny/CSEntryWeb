@@ -1,0 +1,54 @@
+[FormFile]
+Version=CSPro 8.0
+Name=KEEP_FF
+Label=Keep
+DefaultTextFont=-013 0000 0000 0000 0700 0000 0000 0000 0000 0000 0000 0000 0000 Arial
+FieldEntryFont=0018 0000 0000 0000 0600 0000 0000 0000 0000 0000 0000 0000 0000 Courier New
+Type=SystemControlled
+
+[Dictionaries]
+File=.\Keep.dcf
+
+[Form]
+Name=FORM000
+Label=Keep
+Level=1
+Size=900,130
+
+Item=KEEP_ID
+Item=KEEP_TEXT
+
+[EndForm]
+
+[Level]
+Name=KEEP_LEVEL
+Label=Keep
+
+[Group]
+Required=Yes
+Name=IDS0_EDT
+Label=(Id Items)
+Form=1
+Max=1
+
+[Field]
+Name=KEEP_ID
+Position=140,20,188,40
+Item=KEEP_ID,KEEP_DICT
+Form=1
+
+[Text]
+Position=20,22,120,38
+Text=Number
+
+[Field]
+Name=KEEP_TEXT
+Position=140,50,620,70
+Item=KEEP_TEXT,KEEP_DICT
+Form=1
+
+[Text]
+Position=20,52,120,68
+Text=Text
+
+[EndGroup]

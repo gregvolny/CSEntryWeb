@@ -1,0 +1,119 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "LINES_DICT",
+  "labels": [ { "text": "Lines" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "LINES_LEVEL",
+      "labels": [ { "text": "Lines" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "LN_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "HEAD_REC",
+          "labels": [ { "text": "Head" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "VISITS",
+              "labels": [ { "text": "Cases begun" } ],
+              "contentType": "numeric",
+              "length": 3
+            },
+            {
+              "name": "WIDE",
+              "labels": [ { "text": "Width of the window" } ],
+              "contentType": "numeric",
+              "length": 5
+            },
+            { "name": "NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 12 },
+            {
+              "name": "SMALL",
+              "labels": [ { "text": "In small letters" } ],
+              "contentType": "alpha",
+              "length": 12
+            },
+            { "name": "LARGE", "labels": [ { "text": "In capitals" } ], "contentType": "alpha", "length": 12 },
+            {
+              "name": "GOODS",
+              "labels": [ { "text": "Number of goods" } ],
+              "contentType": "numeric",
+              "length": 1
+            }
+          ]
+        },
+        {
+          "name": "PERSON_REC",
+          "labels": [ { "text": "Persons" } ],
+          "recordType": "2",
+          "occurrences": { "required": false, "maximum": 4 },
+          "items": [
+            { "name": "P_LINE", "labels": [ { "text": "Line" } ], "contentType": "numeric", "length": 1 },
+            { "name": "P_NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 8 },
+            {
+              "name": "P_AGE",
+              "labels": [ { "text": "Age" } ],
+              "contentType": "numeric",
+              "length": 2,
+              "valueSets": [
+                {
+                  "name": "P_AGE_VS1",
+                  "labels": [ { "text": "P_AGE" } ],
+                  "values": [ { "labels": [ { "text": "0 to 90" } ], "pairs": [ { "range": [ "0", "90" ] } ] } ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GOODS_REC",
+          "labels": [ { "text": "Goods" } ],
+          "recordType": "3",
+          "occurrences": { "required": false, "maximum": 5 },
+          "items": [
+            { "name": "G_NAME", "labels": [ { "text": "What" } ], "contentType": "alpha", "length": 8 },
+            { "name": "G_PRICE", "labels": [ { "text": "Price" } ], "contentType": "numeric", "length": 3 }
+          ]
+        },
+        {
+          "name": "END_REC",
+          "labels": [ { "text": "End" } ],
+          "recordType": "4",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "LAST",
+              "labels": [ { "text": "Last" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "LAST_VS1",
+                  "labels": [ { "text": "LAST" } ],
+                  "values": [ { "labels": [ { "text": "1 to 9" } ], "pairs": [ { "range": [ "1", "9" ] } ] } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\MovesFree.pen
+InputData=.\MovesFree Data.csdb
+
+[ExternalFiles]
+VISITORS_DICT=.\Visitors.csdb

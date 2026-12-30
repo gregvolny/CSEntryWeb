@@ -1,0 +1,45 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: ORDER_LEVEL
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE LEVEL</p>
+        helpText:
+          EN: <p>HELP OF THE LEVEL</p>
+  - name: HOUSE_FORM
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE FIRST FORM</p>
+  - name: PLOT_FORM
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE SECOND FORM</p>
+        helpText:
+          EN: <p>HELP OF THE SECOND FORM</p>
+  - name: PLOT_SIZE
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE BLOCK</p>
+        helpText:
+          EN: <p>HELP OF THE BLOCK</p>
+  - name: ORDER_DICT.HOUSE
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE HOUSE</p>
+  - name: ORDER_DICT.AGE
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE AGE</p>
+        helpText:
+          EN: <p>HELP OF THE AGE</p>
+  - name: ORDER_DICT.PL_AREA
+    conditions:
+      - questionText:
+          EN: <p>TEXT OF THE AREA</p>
+        helpText:
+          EN: <p>HELP OF THE AREA</p>

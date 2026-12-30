@@ -1,0 +1,33 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "COPY_DICT",
+  "labels": [ { "text": "Trail copy" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "COPY_LEVEL",
+      "labels": [ { "text": "Trail copy" } ],
+      "ids": {
+        "items": [
+          { "name": "COPY_ID", "labels": [ { "text": "Number" } ], "contentType": "numeric", "start": 2, "length": 3, "zeroFill": true }
+        ]
+      },
+      "records": [
+        {
+          "name": "COPY_REC",
+          "labels": [ { "text": "Trail Copy Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "COPY_TEXT", "labels": [ { "text": "Text" } ], "contentType": "alpha", "length": 40 }
+          ]
+        }
+      ]
+    }
+  ]
+}

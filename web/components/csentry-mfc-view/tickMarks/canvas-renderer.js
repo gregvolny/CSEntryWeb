@@ -196,8 +196,7 @@ export function drawTickMarksWithLetterSpacing(canvas, fieldLength, charWidth, l
     // Clear canvas (transparent)
     ctx.clearRect(0, 0, width, height);
     
-    // Calculate tick positions based on character width + letter-spacing
-    const cellWidth = charWidth + letterSpacing;
+    const { SEP_SIZE } = TICK_MARK_CONFIG;
     
     // Ensure tick height is reasonable (3-6px)
     let tickHeight = Math.floor(height / 4);
@@ -210,10 +209,14 @@ export function drawTickMarksWithLetterSpacing(canvas, fieldLength, charWidth, l
     ctx.strokeStyle = TICK_MARK_CONFIG.TICK_COLOR;
     ctx.lineWidth = 1;
     
-    // Draw tick marks between character positions
-    for (let i = 0; i < fieldLength - 1; i++) {
-        // Position after each character (1 = left border/padding)
-        const x = 1 + inputPadding + (i + 1) * cellWidth;
+    // Draw tick marks using EXACT MFC formula from DEEdit.cpp line 137:
+    // dc.MoveTo(rect.left + sizeChar.cx * (iIndex+1) + (iIndex+1)*2 + iIndex*SEP_SIZE, rect.bottom)
+    // Note: inputPadding accounts for CSS padding, 1 for border
+    const left = 1 + inputPadding;
+    
+    for (let iIndex = 0; iIndex < fieldLength - 1; iIndex++) {
+        // MFC formula: left + charWidth*(iIndex+1) + (iIndex+1)*2 + iIndex*SEP_SIZE
+        const x = left + charWidth * (iIndex + 1) + (iIndex + 1) * 2 + iIndex * SEP_SIZE;
         
         ctx.beginPath();
         ctx.moveTo(Math.floor(x) + 0.5, tickBottom);

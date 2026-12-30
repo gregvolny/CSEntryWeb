@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "LINES",
+  "label": "Lines (what comes last, and what logic does with lines)",
+  "dictionaries": [ { "type": "input", "path": "Lines.dcf", "parent": "Lines.fmf" } ],
+  "forms": [ "Lines.fmf" ],
+  "questionText": [ "Lines.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Lines.ent.apc" } ],
+  "messages": [ "Lines.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

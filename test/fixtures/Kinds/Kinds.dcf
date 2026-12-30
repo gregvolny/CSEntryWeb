@@ -1,0 +1,176 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "KINDS_DICT",
+  "labels": [ { "text": "Kinds" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "KINDS_LEVEL",
+      "labels": [ { "text": "Kinds" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "KIND_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "KINDS_REC",
+          "labels": [ { "text": "Kinds Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "D_NUM", "labels": [ { "text": "D_NUM" } ], "contentType": "numeric", "length": 8 },
+            { "name": "D_ALPHA", "labels": [ { "text": "D_ALPHA" } ], "contentType": "alpha", "length": 8 },
+            {
+              "name": "D_SHORT",
+              "labels": [ { "text": "D_SHORT" } ],
+              "contentType": "numeric",
+              "length": 6,
+              "zeroFill": true
+            },
+            {
+              "name": "D_BLANKS",
+              "labels": [ { "text": "D_BLANKS" } ],
+              "contentType": "numeric",
+              "length": 8,
+              "zeroFill": false
+            },
+            {
+              "name": "D_MONTH",
+              "labels": [ { "text": "D_MONTH" } ],
+              "contentType": "numeric",
+              "length": 6,
+              "zeroFill": true
+            },
+            {
+              "name": "S_AGE",
+              "labels": [ { "text": "S_AGE" } ],
+              "contentType": "numeric",
+              "length": 3,
+              "valueSets": [
+                {
+                  "name": "S_AGE_VS1",
+                  "labels": [ { "text": "S_AGE" } ],
+                  "values": [ { "labels": [ { "text": "Age" } ], "pairs": [ { "range": [ "0", "120" ] } ] } ]
+                }
+              ]
+            },
+            {
+              "name": "S_TEMP",
+              "labels": [ { "text": "S_TEMP" } ],
+              "contentType": "numeric",
+              "length": 5,
+              "decimals": 1,
+              "decimalMark": true,
+              "valueSets": [
+                {
+                  "name": "S_TEMP_VS1",
+                  "labels": [ { "text": "S_TEMP" } ],
+                  "values": [
+                    { "labels": [ { "text": "Temperature" } ], "pairs": [ { "range": [ "-10.0", "45.5" ] } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "C_GOODS",
+              "labels": [ { "text": "C_GOODS" } ],
+              "contentType": "alpha",
+              "length": 3,
+              "valueSets": [
+                {
+                  "name": "C_GOODS_VS1",
+                  "labels": [ { "text": "C_GOODS" } ],
+                  "values": [
+                    { "labels": [ { "text": "Radio" } ], "pairs": [ { "value": "A" } ] },
+                    { "labels": [ { "text": "Bicycle" } ], "pairs": [ { "value": "B" } ] },
+                    { "labels": [ { "text": "Car" } ], "pairs": [ { "value": "C" } ] },
+                    { "labels": [ { "text": "Boat" } ], "pairs": [ { "value": "D" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "T_AGREE",
+              "labels": [ { "text": "T_AGREE" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "T_AGREE_VS1",
+                  "labels": [ { "text": "T_AGREE" } ],
+                  "values": [ { "labels": [ { "text": "I agree" } ], "pairs": [ { "value": "1" } ] } ]
+                }
+              ]
+            },
+            {
+              "name": "L_DROP",
+              "labels": [ { "text": "L_DROP" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "L_DROP_VS1",
+                  "labels": [ { "text": "L_DROP" } ],
+                  "values": [
+                    { "labels": [ { "text": "Yes" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "No" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "L_COMBO",
+              "labels": [ { "text": "L_COMBO" } ],
+              "contentType": "numeric",
+              "length": 3,
+              "valueSets": [
+                {
+                  "name": "L_COMBO_VS1",
+                  "labels": [ { "text": "L_COMBO" } ],
+                  "values": [
+                    { "labels": [ { "text": "Years" } ], "pairs": [ { "range": [ "0", "97" ] } ] },
+                    { "labels": [ { "text": "Unknown" } ], "pairs": [ { "value": "99" } ] }
+                  ]
+                }
+              ]
+            },
+            { "name": "T_UPPER", "labels": [ { "text": "T_UPPER" } ], "contentType": "alpha", "length": 10 },
+            { "name": "T_MEMO", "labels": [ { "text": "T_MEMO" } ], "contentType": "alpha", "length": 120 },
+            { "name": "WHAT", "labels": [ { "text": "WHAT" } ], "contentType": "numeric", "length": 2 },
+            { "name": "RESULT", "labels": [ { "text": "RESULT" } ], "contentType": "alpha", "length": 60 }
+          ]
+        },
+        {
+          "name": "PEOPLE_REC",
+          "labels": [ { "text": "People" } ],
+          "recordType": "2",
+          "occurrences": { "required": false, "maximum": 4 },
+          "items": [
+            { "name": "P_NAME", "labels": [ { "text": "P_NAME" } ], "contentType": "alpha", "length": 12 },
+            {
+              "name": "P_BORN",
+              "labels": [ { "text": "P_BORN" } ],
+              "contentType": "numeric",
+              "length": 8,
+              "zeroFill": true
+            },
+            { "name": "P_AGE", "labels": [ { "text": "P_AGE" } ], "contentType": "numeric", "length": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

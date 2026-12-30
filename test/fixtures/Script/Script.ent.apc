@@ -1,0 +1,216 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): a form that comes again for each person, with a
+// roster on it, as in Days. Here logic moves the people and the days in the middle of its procedures, where a test wants it to.
+// In Script.ent the application leads, in ScriptFree.ent the operator.
+PROC GLOBAL
+
+// script.txt, which a test installs: "S_HOURS postproc 2" (the second time that this procedure runs) in 32 characters, and what
+// logic does there: "people  delete  1   0" (what is moved in 8 characters, how in 8, the line and the other one in 4 each)
+file scriptFile;
+file logFile;
+list string lines;
+HashMap string wanted(string) default("");
+HashMap numeric times(string) default(0);
+
+// what logic knows of a person: "ANNA 8 7 -"
+function string Person(numeric line)
+
+    string text = strip(S_NAME(line));
+    numeric day;
+
+    do day = 1 while day <= 3
+        if S_HOURS(line, day) = notappl then
+            text = text + " -";
+        else
+            text = text + maketext(" %d", S_HOURS(line, day));
+        endif;
+    enddo;
+
+    Person = strip(text);
+
+end;
+
+// the same of all, and how many there are for logic
+function string Everybody()
+
+    string text = maketext("%d people:", count(PERSON_FORM));
+    numeric line;
+
+    do line = 1 while line <= 5
+        text = text + " " + Person(line) + ";";
+    enddo;
+
+    Everybody = text;
+
+end;
+
+function numeric MovePeople(string what, numeric line, numeric other)
+
+    if what = "delete" then
+        MovePeople = delete(PERSON_FORM(line));
+    elseif what = "insert" then
+        MovePeople = insert(PERSON_FORM(line));
+    elseif what = "sort" then
+        MovePeople = sort(PERSON_FORM using S_NAME);
+    elseif what = "swap" then
+        MovePeople = swap(PERSON_FORM, line, other);
+    endif;
+
+end;
+
+// (of the person of the case)
+function numeric MoveDays(string what, numeric line, numeric other)
+
+    if what = "delete" then
+        MoveDays = delete(S_HOURS_ROSTER(line));
+    elseif what = "insert" then
+        MoveDays = insert(S_HOURS_ROSTER(line));
+    elseif what = "sort" then
+        MoveDays = sort(S_HOURS_ROSTER using S_HOURS);
+    elseif what = "swap" then
+        MoveDays = swap(S_HOURS_ROSTER, line, other);
+    endif;
+
+end;
+
+function Note(string text)
+
+    setfile(logFile, "log.txt", append);
+    filewrite(logFile, text);
+    close(logFile);
+
+end;
+
+// a procedure begins: logic does what the test wants here, and writes down what it knows then
+function Begin(string procedure)
+
+    times(procedure) = times(procedure) + 1;
+
+    string moment = maketext("%s %d", procedure, times(procedure));
+    string step = wanted(moment);
+
+    if step <> "" then
+        string whom = strip(step[1:8]);
+        string what = strip(step[9:8]);
+        numeric line = tonumber(step[17:4]);
+        numeric other = tonumber(step[21:4]);
+
+        if whom = "people" then
+            MovePeople(what, line, other);
+        elseif whom = "days" then
+            MoveDays(what, line, other);
+        endif;
+
+        Note(maketext("%s: %s", moment, Everybody()));
+
+        if whom = "go" then
+            if what = "skip" then
+                skip to S_NAME(line);
+            elseif what = "advance" then
+                advance to S_NAME(line);
+            elseif what = "move" then
+                move to S_NAME(line);
+            endif;
+        endif;
+    elseif wanted("everything") <> "" then
+        Note(maketext("%s: %s", moment, Everybody()));
+    endif;
+
+end;
+
+PROC SCRIPT_FF
+
+preproc
+
+    numeric line;
+
+    if fileexist("script.txt") then
+        setfile(scriptFile, "script.txt", update);
+        fileread(scriptFile, lines);
+        close(scriptFile);
+
+        do line = 1 while line <= lines.length()
+            wanted(strip(lines(line)[1:32])) = strip(lines(line)[33:24]);
+        enddo;
+    endif;
+
+PROC PERSON_FORM
+
+preproc
+
+    Begin("PERSON_FORM preproc");
+
+postproc
+
+    Begin("PERSON_FORM postproc");
+
+PROC S_NAME
+
+preproc
+
+    Begin("S_NAME preproc");
+
+onfocus
+
+    Begin("S_NAME onfocus");
+
+killfocus
+
+    Begin("S_NAME killfocus");
+
+postproc
+
+    Begin("S_NAME postproc");
+
+    // an empty name says that there is nobody else
+    if strip(S_NAME) = "" then
+        endgroup;
+    endif;
+
+PROC S_HOURS_ROSTER
+
+preproc
+
+    Begin("S_HOURS_ROSTER preproc");
+
+postproc
+
+    Begin("S_HOURS_ROSTER postproc");
+
+PROC S_HOURS
+
+preproc
+
+    Begin("S_HOURS preproc");
+
+onfocus
+
+    Begin("S_HOURS onfocus");
+
+killfocus
+
+    Begin("S_HOURS killfocus");
+
+postproc
+
+    Begin("S_HOURS postproc");
+
+    // where the application leads, 99 says that there is no other day
+    if S_HOURS = 99 then
+        endgroup;
+    endif;
+
+PROC S_SUM
+
+preproc
+
+    S_SUM = sum(S_HOURS);
+
+PROC S_LAST
+
+preproc
+
+    Begin("S_LAST preproc");
+
+postproc
+
+    Begin("S_LAST postproc");

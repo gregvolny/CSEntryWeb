@@ -1,0 +1,30 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "CHOICES",
+  "label": "Choices (what is not offered at once)",
+  "dictionaries": [
+    { "type": "input", "path": "Choices.dcf", "parent": "Choices.fmf" },
+    { "type": "external", "path": "Places.dcf", "parent": "" }
+  ],
+  "forms": [ "Choices.fmf" ],
+  "questionText": [ "Choices.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Choices.ent.apc" } ],
+  "messages": [ "Choices.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false,
+    "showRefusals": false
+  }
+}

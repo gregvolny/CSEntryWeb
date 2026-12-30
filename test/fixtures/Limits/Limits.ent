@@ -1,0 +1,28 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "LIMITS",
+  "label": "Limits (what an application asks for that a browser does not have)",
+  "dictionaries": [
+    { "type": "input", "path": "Limits.dcf", "parent": "Limits.fmf" }
+  ],
+  "forms": [ "Limits.fmf" ],
+  "questionText": [ "Limits.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Limits.ent.apc" } ],
+  "messages": [ "Limits.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

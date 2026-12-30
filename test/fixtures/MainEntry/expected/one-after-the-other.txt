@@ -1,0 +1,25 @@
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, AutoAdd=Yes, Parameter=autoadd-listing
+autoadd-listing | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+autoadd-listing | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+autoadd-listing |   at L_HHCODE occurrence 1
+autoadd-listing |   at L_CLUSTER occurrence 1
+autoadd-listing |   at L_STATUS occurrence 1
+autoadd-listing |   at L_HEAD_NAME occurrence 1
+autoadd-listing |   at LV_DATE occurrence 1
+autoadd-listing | L3 endlevel after 0 members
+autoadd-listing | L2 postproc key=[] currentkey=[HH00000012] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000012] L_HEAD_NAME=[Head of HH00000012] members=0
+autoadd-listing | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+autoadd-listing |   at L_HHCODE occurrence 1
+autoadd-listing |   at L_CLUSTER occurrence 1
+autoadd-listing |   at L_STATUS occurrence 1
+autoadd-listing |   at L_HEAD_NAME occurrence 1
+autoadd-listing |   at LV_DATE occurrence 1
+autoadd-listing | L3 endlevel after 0 members
+autoadd-listing | L2 postproc key=[] currentkey=[HH00000013] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000013] L_HEAD_NAME=[Head of HH00000013] members=0
+autoadd-listing | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+autoadd-listing | L2 stop at the head of household 3
+cases:
+case HH00000012 of level 2
+  level 2: l_hhcode=HH00000012 | listing_rec l_cluster=54, l_status=1, l_head_name=Head of HH00000012
+case HH00000013 of level 2
+  level 2: l_hhcode=HH00000013 | listing_rec l_cluster=54, l_status=1, l_head_name=Head of HH00000013

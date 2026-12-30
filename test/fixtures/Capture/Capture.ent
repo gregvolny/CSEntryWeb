@@ -1,0 +1,27 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "CAPTURE",
+  "label": "Capture (device functions)",
+  "dictionaries": [
+    { "type": "input", "path": "Capture.dcf", "parent": "Capture.fmf" }
+  ],
+  "forms": [ "Capture.fmf" ],
+  "questionText": [ "Capture.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Capture.ent.apc" } ],
+  "messages": [ "Capture.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

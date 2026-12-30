@@ -1,0 +1,11 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: LINES_DICT.LN_ID
+    conditions:
+      - questionText:
+          EN: <p>The number of the case</p>

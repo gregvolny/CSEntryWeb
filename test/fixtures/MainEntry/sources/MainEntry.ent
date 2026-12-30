@@ -1,0 +1,48 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "MAIN_ENTRY",
+  "label": "Independent Levels In The Main Dictionary (Entry)",
+  "dictionaries": [
+    {
+      "type": "input",
+      "path": "Main.dcf",
+      "parent": "MainEntry.fmf"
+    }
+  ],
+  "forms": [
+    "MainEntry.fmf"
+  ],
+  "questionText": [
+    "MainEntry.ent.qsf"
+  ],
+  "code": [
+    {
+      "type": "main",
+      "path": "MainEntryStreams.ent.apc"
+    }
+  ],
+  "messages": [
+    "MainEntry.ent.mgf"
+  ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": {
+      "symbols": false
+    },
+    "actionInvoker": {
+      "accessFromExternalCaller": "promptIfNoValidAccessToken",
+      "convertResultsForLogic": true
+    }
+  },
+  "properties": {
+    "partialSave": {
+      "operatorEnabled": true
+    },
+    "showEndCaseMessage": false,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

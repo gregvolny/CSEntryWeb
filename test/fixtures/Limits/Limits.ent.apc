@@ -1,0 +1,44 @@
+// A test application of CSEntry Web (test/browser-limits.test.mjs uses it).
+// The number entered in the first field chooses what the second field asks for, before the operator
+// sees it: something that an application can use and that a browser does not have, or has in another
+// way. A test reads in the second field what the application got.
+PROC GLOBAL
+
+string os_text;
+numeric os_code;
+
+PROC LIMITS_RESULT
+
+preproc
+
+    if LIMITS_ID = 1 then
+
+        // the code of the operating system, then its name and its version
+        os_code = getos(os_text);
+        LIMITS_RESULT = maketext("%d %s", os_code, os_text);
+
+    elseif LIMITS_ID = 2 then
+
+        // FTP with a user name and a password
+        LIMITS_RESULT = maketext("ftp %d", syncconnect(FTP, "ftp://localhost/data", "user", "password"));
+
+    elseif LIMITS_ID = 3 then
+
+        // FTP without them: CSEntry asks the operator to sign in
+        LIMITS_RESULT = maketext("ftp %d", syncconnect(FTP, "ftp://localhost/data"));
+
+    elseif LIMITS_ID = 4 then
+
+        LIMITS_RESULT = maketext("dropbox %d", syncconnect(Dropbox));
+
+    elseif LIMITS_ID = 5 then
+
+        // the action answers with the message ({ "channel": ..., "source": ..., "timestamp": ..., "data": ... }),
+        // or with nothing when none came in time
+        LIMITS_RESULT = CS.MessageBus.wait(channel := "answers", timeout := 3000);
+
+    elseif LIMITS_ID = 6 then
+
+        LIMITS_RESULT = maketext("socket %s", CS.Socket.open(host := "127.0.0.1", port := 9));
+
+    endif;

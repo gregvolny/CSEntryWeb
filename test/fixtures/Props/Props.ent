@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "PROPS",
+  "label": "Props (properties of fields)",
+  "dictionaries": [ { "type": "input", "path": "Props.dcf", "parent": "Props.fmf" } ],
+  "forms": [ "Props.fmf" ],
+  "questionText": [ "Props.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Props.ent.apc" } ],
+  "messages": [ "Props.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

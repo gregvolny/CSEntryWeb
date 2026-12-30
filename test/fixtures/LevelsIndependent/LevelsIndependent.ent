@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "LEVELSINDEPENDENT",
+  "label": "LevelsIndependent (the second level has cases of its own)",
+  "dictionaries": [ { "type": "input", "path": "LevelsIndependent.dcf", "parent": "LevelsIndependent.fmf" } ],
+  "forms": [ "LevelsIndependent.fmf" ],
+  "questionText": [ "LevelsIndependent.ent.qsf" ],
+  "code": [ { "type": "main", "path": "LevelsIndependent.ent.apc" } ],
+  "messages": [ "LevelsIndependent.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

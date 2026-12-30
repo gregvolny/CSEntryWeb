@@ -148,7 +148,12 @@ class CSProDialogBridge {
                         } else if (mbType === 3) {
                             return confirm(fullMessage) ? 6 : 7;
                         } else {
-                            alert(fullMessage);
+                            // Use CSPro HTML dialog instead of native alert()
+                            if (typeof window.CSProDialogIntegration !== 'undefined') {
+                                await window.CSProDialogIntegration.showAlert(message, title);
+                            } else {
+                                console.log(`[CSPro Dialog] ${title ? title + ': ' : ''}${message}`);
+                            }
                             return 1;
                         }
                     }

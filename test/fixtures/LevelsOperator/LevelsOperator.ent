@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "LEVELSOPERATOR",
+  "label": "LevelsOperator (two levels, the operator chooses the order)",
+  "dictionaries": [ { "type": "input", "path": "LevelsOperator.dcf", "parent": "LevelsOperator.fmf" } ],
+  "forms": [ "LevelsOperator.fmf" ],
+  "questionText": [ "LevelsOperator.ent.qsf" ],
+  "code": [ { "type": "main", "path": "LevelsOperator.ent.apc" } ],
+  "messages": [ "LevelsOperator.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

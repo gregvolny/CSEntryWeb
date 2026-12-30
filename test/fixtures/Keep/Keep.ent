@@ -1,0 +1,28 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "KEEP",
+  "label": "Keep (a case of two fields)",
+  "dictionaries": [
+    { "type": "input", "path": "Keep.dcf", "parent": "Keep.fmf" }
+  ],
+  "forms": [ "Keep.fmf" ],
+  "questionText": [ "Keep.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Keep.ent.apc" } ],
+  "messages": [ "Keep.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

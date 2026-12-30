@@ -1,0 +1,117 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): logic that sees every key and every
+// character, and a userbar with everything that CSEntry Web can show in it.
+PROC GLOBAL
+
+numeric keys, characters;
+numeric barKeys, barNext, barWhat, barField, barGap, barDelete, barScreen, barOnce;
+alpha (30) typed;
+
+// what the operator has pressed stands in the userbar: the number of the key, and how many there were
+function numeric OnKey(numeric pressed)
+
+    keys = keys + 1;
+    userbar(modify, barKeys, maketext("Key %d (%d)", pressed, keys));
+
+    // F10 is no key here
+    if pressed = 121 then
+        OnKey = 0;
+
+    // F9 is Enter
+    elseif pressed = 120 then
+        OnKey = 13;
+
+    // F8 says something (and takes the key away, because nothing is returned)
+    elseif pressed = 119 then
+        errmsg("You pressed F8");
+
+    // Ctrl+E goes to the last field, Ctrl+U to the second person
+    elseif pressed = 2069 then
+        move to LAST;
+    elseif pressed = 2085 then
+        move to K_NAME(2);
+
+    // Ctrl+K ends the entry of the case
+    elseif pressed = 2075 then
+        stop();
+
+    // J, K and L are the digits 1, 2 and 3 where a number is entered
+    elseif pressed in 74:76 and getsymbol() = "AMOUNT" then
+        OnKey = pressed - 25;
+
+    else
+        OnKey = pressed;
+    endif;
+
+end;
+
+function numeric OnChar(numeric character)
+
+    characters = characters + 1;
+
+    // a star is no character here, an e gets an accent, and # goes back to the first field
+    if character = 42 then
+        OnChar = 0;
+    elseif character = 101 then
+        OnChar = 233;
+    elseif character = 35 then
+        move to FIRST;
+    else
+        OnChar = character;
+    endif;
+
+end;
+
+function SayField()
+    userbar(get, barField, typed);
+    errmsg("The bar has %s in the field %d", strip(typed), userbar(get));
+end;
+
+// (what a button gives to its function is evaluated when the button is made)
+function SayFirst(string what)
+    errmsg("%s %s, and %d characters were typed", what, strip(FIRST), characters);
+end;
+
+// a button that takes itself away, and changes others
+function OnlyOnce()
+    userbar(remove, barOnce);
+    userbar(modify, barNext, "Go on");
+    userbar(modify, barField, "changed");
+    userbar(modify, barWhat, "And now?", SayFirst("Now the first field has"));
+    userbar(modify, barGap, 80);
+end;
+
+PROC KY_ID
+
+preproc
+
+    userbar(clear);
+    barKeys = userbar(add text, "No key yet");
+    barNext = userbar(add button, "Next question", do("NextField"));
+    barWhat = userbar(add button, "First?", SayFirst("The first field has"));
+    barField = userbar(add field, "write here     ", SayField());
+    barGap = userbar(add spacing, 40);
+    barDelete = userbar(add button, "Delete line", do("DeleteGroupOcc"));
+    barScreen = userbar(add button, "Next screen", do("NextScreen"));
+    barOnce = userbar(add button, "Only once", OnlyOnce());
+    userbar(set color, 255, 240, 200);
+    userbar(set color, barKeys, 160, 0, 0);
+    userbar(show);
+
+PROC SECOND
+
+postproc
+
+    // the word "hide" takes the bar away, "show" brings it back; the command that is not there got no number
+    if strip(SECOND) = "hide" then
+        userbar(hide);
+    elseif strip(SECOND) = "show" then
+        userbar(show);
+    elseif strip(SECOND) = "screen" then
+        errmsg("Next screen: %d", barScreen);
+    endif;
+
+PROC K_NAME
+
+    if strip(K_NAME) = "" then
+        endgroup;
+    endif;

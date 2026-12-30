@@ -1,0 +1,50 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "LABELS",
+  "label": "Labels (lines whose names logic and the language change)",
+  "dictionaries": [
+    {
+      "type": "input",
+      "path": "Labels.dcf",
+      "parent": "Labels.fmf"
+    }
+  ],
+  "forms": [
+    "Labels.fmf"
+  ],
+  "questionText": [
+    "Labels.ent.qsf"
+  ],
+  "code": [
+    {
+      "type": "main",
+      "path": "Labels.ent.apc"
+    }
+  ],
+  "messages": [
+    "Labels.ent.mgf"
+  ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": {
+      "symbols": false
+    },
+    "actionInvoker": {
+      "accessFromExternalCaller": "promptIfNoValidAccessToken",
+      "convertResultsForLogic": true
+    }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": {
+      "operatorEnabled": true
+    },
+    "showEndCaseMessage": false,
+    "showQuestionText": false,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

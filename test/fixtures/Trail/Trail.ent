@@ -1,0 +1,30 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "TRAIL",
+  "label": "Trail (what logic and the engine write on the way)",
+  "dictionaries": [
+    { "type": "input", "path": "Trail.dcf", "parent": "Trail.fmf" },
+    { "type": "external", "path": "Trail Copy.dcf" }
+  ],
+  "forms": [ "Trail.fmf" ],
+  "questionText": [ "Trail.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Trail.ent.apc" } ],
+  "messages": [ "Trail.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false,
+    "paradata": { "collection": "all", "recordValues": true }
+  }
+}

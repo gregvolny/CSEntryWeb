@@ -1,0 +1,23 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): two levels, a household and its women.
+// Before each woman a question asks whether there is another one. An empty name ends a roster.
+PROC GLOBAL
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC C_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC WOMAN_LEVEL
+
+preproc
+
+    if visualvalue(W_LINE) = notappl then
+        if errmsg("Another woman?") select("Yes", continue, "No", continue) = 2 then
+            endlevel;
+        endif;
+    endif;

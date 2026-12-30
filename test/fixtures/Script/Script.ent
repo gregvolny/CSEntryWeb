@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "SCRIPT",
+  "label": "Script (logic does in its procedures what a test has written; the application leads)",
+  "dictionaries": [ { "type": "input", "path": "Script.dcf", "parent": "Script.fmf" } ],
+  "forms": [ "Script.fmf" ],
+  "questionText": [ "Script.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Script.ent.apc" } ],
+  "messages": [ "Script.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

@@ -1,0 +1,11 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+OperatorID=operator
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\Deep20Entry_Plain.pen
+InputData=.\Deep20 Data.csdb

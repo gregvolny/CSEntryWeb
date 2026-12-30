@@ -37,9 +37,16 @@ export function createTickMarkContainer(field, fieldIndex, options = {}) {
     }
     
     const charWidth = measureCharWidth();
-    const cellGap = calculateCellGap();
+    const { SEP_SIZE } = TICK_MARK_CONFIG;
     const dimensions = calculateContainerDimensions(tickData.fieldLength, charWidth);
     const inputPadding = 3;
+    
+    // Calculate letter-spacing from MFC character positioning formula
+    // MFC character position: left + charWidth*i + (2*i+1) + i*SEP_SIZE
+    // Distance between chars: charWidth*(i+1) - charWidth*i + 2*(i+1) - 2*i + SEP_SIZE*(i+1) - SEP_SIZE*i
+    //                       = charWidth + 2 + SEP_SIZE
+    // But CSS letter-spacing adds AFTER each character, so we subtract the base charWidth
+    const letterSpacing = 2 + SEP_SIZE; // = 3 pixels (matches MFC spacing)
     
     // Create container
     const container = document.createElement('div');
@@ -55,7 +62,7 @@ export function createTickMarkContainer(field, fieldIndex, options = {}) {
     // Create and draw tick mark canvas - ALWAYS VISIBLE
     const canvas = createTickMarkCanvas(dimensions.width, dimensions.height, 'form-field-tick-canvas');
     canvas.style.display = 'block';  // Always visible, not hidden
-    drawTickMarksWithLetterSpacing(canvas, tickData.fieldLength, charWidth, cellGap, inputPadding);
+    drawTickMarksWithLetterSpacing(canvas, tickData.fieldLength, charWidth, letterSpacing, inputPadding);
     container.appendChild(canvas);
     
     // Create input overlay
@@ -70,6 +77,7 @@ export function createTickMarkContainer(field, fieldIndex, options = {}) {
     input.dataset.hasTickMarks = 'true';
     input.maxLength = tickData.fieldLength + (tickData.decimalPlaces > 0 ? 1 : 0);
     
+    // Use letter-spacing to match MFC character distribution
     input.style.cssText = `
         position: absolute;
         top: 0;
@@ -83,7 +91,7 @@ export function createTickMarkContainer(field, fieldIndex, options = {}) {
         font-family: ${TICK_MARK_CONFIG.FONT_FAMILY};
         font-size: ${TICK_MARK_CONFIG.FONT_SIZE};
         padding: 0 ${inputPadding}px;
-        letter-spacing: ${cellGap}px;
+        letter-spacing: ${letterSpacing}px;
     `;
     
     container.appendChild(input);

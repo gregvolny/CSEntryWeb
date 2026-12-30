@@ -96,18 +96,28 @@ export function calculateCellGap(charWidth = null) {
 
 /**
  * Calculate container dimensions for a tick mark field
+ * Uses MFC formula to ensure exact spacing
  * @param {number} fieldLength - Field length in characters
  * @param {number} [charWidth] - Optional character width
  * @returns {{ width: number, height: number }} Container dimensions
  */
 export function calculateContainerDimensions(fieldLength, charWidth = null) {
     const cw = charWidth || measureCharWidth();
-    const cellGap = calculateCellGap();
-    const cellWidth = cw + cellGap;
+    const { SEP_SIZE, BORDER_WIDTH } = TICK_MARK_CONFIG;
     const inputPadding = 3;
     
+    // Calculate width using MFC formula for last tick position + space for last char
+    // Last tick at: left + charWidth*(fieldLength-1+1) + (fieldLength-1+1)*2 + (fieldLength-1)*SEP_SIZE
+    //             = left + charWidth*fieldLength + fieldLength*2 + (fieldLength-1)*SEP_SIZE
+    // Then add space for the last character: charWidth + padding
+    // Total: border + padding + [charWidth*fieldLength + fieldLength*2 + (fieldLength-1)*SEP_SIZE + charWidth] + padding + border
+    //      = BORDER_WIDTH + inputPadding + charWidth*(fieldLength+1) + fieldLength*2 + (fieldLength-1)*SEP_SIZE + inputPadding + BORDER_WIDTH
+    
+    const contentWidth = cw * (fieldLength + 1) + fieldLength * 2 + (fieldLength - 1) * SEP_SIZE;
+    const totalWidth = BORDER_WIDTH + inputPadding + contentWidth + inputPadding + BORDER_WIDTH;
+    
     return {
-        width: Math.ceil(2 + inputPadding + fieldLength * cellWidth + inputPadding),
+        width: Math.ceil(totalWidth),
         height: 20  // Standard height
     };
 }

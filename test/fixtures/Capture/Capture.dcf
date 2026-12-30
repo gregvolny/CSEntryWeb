@@ -1,0 +1,38 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "CAPTURE_DICT",
+  "labels": [ { "text": "Capture" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "CAPTURE_LEVEL",
+      "labels": [ { "text": "Capture" } ],
+      "ids": {
+        "items": [
+          { "name": "VISIT_ID", "labels": [ { "text": "Visit" } ], "contentType": "numeric", "start": 2, "length": 3, "zeroFill": true }
+        ]
+      },
+      "records": [
+        {
+          "name": "CAPTURE_REC",
+          "labels": [ { "text": "Capture Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "PHOTO_RESULT", "labels": [ { "text": "Photo" } ], "contentType": "alpha", "length": 40 },
+            { "name": "SIGNATURE_RESULT", "labels": [ { "text": "Signature" } ], "contentType": "alpha", "length": 40 },
+            { "name": "BARCODE_RESULT", "labels": [ { "text": "Barcode" } ], "contentType": "alpha", "length": 40 },
+            { "name": "DOCUMENT_RESULT", "labels": [ { "text": "Document" } ], "contentType": "alpha", "length": 120 },
+            { "name": "POSITION_RESULT", "labels": [ { "text": "Position" } ], "contentType": "alpha", "length": 200 },
+            { "name": "DEVICE_RESULT", "labels": [ { "text": "Device" } ], "contentType": "alpha", "length": 60 }
+          ]
+        }
+      ]
+    }
+  ]
+}

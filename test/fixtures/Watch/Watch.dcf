@@ -1,0 +1,34 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "WATCH_DICT",
+  "labels": [ { "text": "Watch" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "WATCH_LEVEL",
+      "labels": [ { "text": "Watch" } ],
+      "ids": {
+        "items": [
+          { "name": "WATCH_ID", "labels": [ { "text": "Number" } ], "contentType": "numeric", "start": 2, "length": 3, "zeroFill": true }
+        ]
+      },
+      "records": [
+        {
+          "name": "WATCH_REC",
+          "labels": [ { "text": "Watch Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "WATCH_RESULT", "labels": [ { "text": "Watch" } ], "contentType": "alpha", "length": 100 },
+            { "name": "WATCH_COMMENT", "labels": [ { "text": "Comment" } ], "contentType": "alpha", "length": 40 }
+          ]
+        }
+      ]
+    }
+  ]
+}

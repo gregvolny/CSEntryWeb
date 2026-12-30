@@ -152,7 +152,7 @@ export function createServerSideEngineProxy(componentOrBaseUrl, existingSessionI
         },
         
         // Load application with files
-        async loadApplicationWithFiles(pffContent, files, appName = null) {
+        async loadApplicationWithFiles(pffContent, files, appName = null, pffFileName = null) {
             await ensureSession();
             
             // Prepare files for transmission
@@ -177,7 +177,8 @@ export function createServerSideEngineProxy(componentOrBaseUrl, existingSessionI
                     body: JSON.stringify({
                         pffContent: pffContent,
                         applicationFiles: processedFiles,
-                        appName: appName
+                        appName: appName,
+                        pffFileName: pffFileName
                     })
                 });
             };

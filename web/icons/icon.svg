@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The icon of CSEntry Web, drawn for this project: a field of a form with its tick marks, and the
+    mark of a value that was accepted, in the blue of the start page.
+
+    The PNG files of this folder are made from this drawing by tools/make-icons.mjs, which finds the
+    two parts by their id: "plate" (the background) and "mark" (what is on it).
+
+    The edges of the field and its tick marks lie on multiples of 16, which are whole pixels in the
+    icon of 32 pixels. The mark stays inside the circle around the middle with a radius of 205 (it
+    reaches 188), so a device that cuts the icon to a shape of its own cuts nothing off.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <title>CSEntry Web</title>
+    <rect id="plate" width="512" height="512" rx="96" fill="#0b5cad"/>
+    <g id="mark">
+        <!-- the field -->
+        <rect x="96" y="144" width="320" height="224" rx="20" fill="#ffffff"/>
+        <!-- its tick marks -->
+        <path d="M200 368v-48M312 368v-48" fill="none" stroke="#0b5cad" stroke-width="16"/>
+        <!-- the value was accepted -->
+        <path d="M170 232l58 58 114-114" fill="none" stroke="#0b5cad" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</svg>

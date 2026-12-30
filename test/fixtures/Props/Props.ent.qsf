@@ -1,0 +1,11 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: PROPS_DICT.HOUSE
+    conditions:
+      - questionText:
+          EN: <p>The number of the house</p>

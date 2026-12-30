@@ -1,0 +1,54 @@
+[FormFile]
+Version=CSPro 8.0
+Name=TRAIL_FF
+Label=Trail
+DefaultTextFont=-013 0000 0000 0000 0700 0000 0000 0000 0000 0000 0000 0000 0000 Arial
+FieldEntryFont=0018 0000 0000 0000 0600 0000 0000 0000 0000 0000 0000 0000 0000 Courier New
+Type=SystemControlled
+
+[Dictionaries]
+File=.\Trail.dcf
+
+[Form]
+Name=FORM000
+Label=Trail
+Level=1
+Size=900,130
+
+Item=TRAIL_ID
+Item=TRAIL_TEXT
+
+[EndForm]
+
+[Level]
+Name=TRAIL_LEVEL
+Label=Trail
+
+[Group]
+Required=Yes
+Name=IDS0_EDT
+Label=(Id Items)
+Form=1
+Max=1
+
+[Field]
+Name=TRAIL_ID
+Position=140,20,188,40
+Item=TRAIL_ID,TRAIL_DICT
+Form=1
+
+[Text]
+Position=20,22,120,38
+Text=Number
+
+[Field]
+Name=TRAIL_TEXT
+Position=140,50,620,70
+Item=TRAIL_TEXT,TRAIL_DICT
+Form=1
+
+[Text]
+Position=20,52,120,68
+Text=Text
+
+[EndGroup]

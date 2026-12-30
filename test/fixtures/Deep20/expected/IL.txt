@@ -1,0 +1,72 @@
+start: Application=Deep20Entry_IL.pen, StartMode=Add
+L00 preproc mode=1 parameter=
+L01 preproc root
+L02 preproc node 1
+L02 postproc A=01 D=e2-1 N=21 parent=05
+L02 preproc node 2
+L02 postproc A=02 D=e2-2 N=22 parent=05
+L02 endlevel after 2
+L01 postproc A=05 D=e1-1 N=11 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_IL.pen, StartMode=Add, StartLevel=L6_LEVEL
+L00 preproc mode=1 parameter=
+L06 preproc root
+L07 preproc node 1
+L08 preproc node 1
+L09 preproc node 1
+L10 preproc node 1
+L10 postproc A=01 D=e10-1 N=101 parent=01
+L10 preproc node 2
+L10 postproc A=02 D=e10-2 N=102 parent=01
+L10 endlevel after 2
+L09 postproc A=01 D=e9-1 N=91 parent=01
+L09 endlevel after 1
+L08 postproc A=01 D=e8-1 N=81 parent=01
+L08 endlevel after 1
+L07 postproc A=01 D=e7-1 N=71 parent=05
+L07 endlevel after 1
+L06 postproc A=05 D=e6-1 N=61 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_IL.pen, StartMode=Add, StartLevel=L16_LEVEL
+L00 preproc mode=1 parameter=
+L16 preproc root
+L17 preproc node 1
+L18 preproc node 1
+L19 preproc node 1
+L19 postproc A=01 D=e19-1 N=191 parent=01
+L19 endlevel after 1
+L18 postproc A=01 D=e18-1 N=181 parent=01
+L18 endlevel after 1
+L17 postproc A=01 D=e17-1 N=171 parent=05
+L17 endlevel after 1
+L16 postproc A=05 D=e16-1 N=161 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_IL.pen, StartMode=Add, StartLevel=L20_LEVEL
+L00 preproc mode=1 parameter=
+L20 preproc root
+L20 postproc A=05 D=e20-1 N=201 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_IL.pen, StartMode=Modify;05, StartLevel=L20_LEVEL
+L00 preproc mode=2 parameter=
+L20 preproc root
+L20 postproc A=05 D=e20-1 N=201 currentkey=[05]
+L00 postproc
+cases:
+case 05 of level 1
+  level 1: a1=5 | r1_rec d1=e1-1, n1=11
+    level 2: a2=1 | r2_rec d2=e2-1, n2=21
+    level 2: a2=2 | r2_rec d2=e2-2, n2=22
+case 05 of level 6
+  level 6: a6=5 | r6_rec d6=e6-1, n6=61
+    level 7: a7=1 | r7_rec d7=e7-1, n7=71
+      level 8: a8=1 | r8_rec d8=e8-1, n8=81
+        level 9: a9=1 | r9_rec d9=e9-1, n9=91
+          level 10: a10=1 | r10_rec d10=e10-1, n10=101
+          level 10: a10=2 | r10_rec d10=e10-2, n10=102
+case 05 of level 16
+  level 16: a16=5 | r16_rec d16=e16-1, n16=161
+    level 17: a17=1 | r17_rec d17=e17-1, n17=171
+      level 18: a18=1 | r18_rec d18=e18-1, n18=181
+        level 19: a19=1 | r19_rec d19=e19-1, n19=191
+case 05 of level 20
+  level 20: a20=5 | r20_rec d20=e20-1, n20=201

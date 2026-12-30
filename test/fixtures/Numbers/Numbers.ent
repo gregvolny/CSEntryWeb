@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "NUMBERS",
+  "label": "Numbers (numbers that count, and values out of range)",
+  "dictionaries": [ { "type": "input", "path": "Numbers.dcf", "parent": "Numbers.fmf" } ],
+  "forms": [ "Numbers.fmf" ],
+  "questionText": [ "Numbers.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Numbers.ent.apc" } ],
+  "messages": [ "Numbers.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": true,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

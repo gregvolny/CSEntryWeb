@@ -1,0 +1,27 @@
+start: Application=Deep20Entry_AllIL.pen, StartMode=Add
+L00 preproc mode=1 parameter=
+L01 preproc root
+L01 postproc A=05 D=e1-1 N=11 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_AllIL.pen, StartMode=Add, StartLevel=L13_LEVEL
+L00 preproc mode=1 parameter=
+L13 preproc root
+L13 postproc A=05 D=e13-1 N=131 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_AllIL.pen, StartMode=Add, StartLevel=L20_LEVEL
+L00 preproc mode=1 parameter=
+L20 preproc root
+L20 postproc A=05 D=e20-1 N=201 currentkey=[05]
+L00 postproc
+start: Application=Deep20Entry_AllIL.pen, StartMode=Modify;05, StartLevel=L13_LEVEL
+L00 preproc mode=2 parameter=
+L13 preproc root
+L13 postproc A=05 D=e13-1 N=131 currentkey=[05]
+L00 postproc
+cases:
+case 05 of level 1
+  level 1: a1=5 | r1_rec d1=e1-1, n1=11
+case 05 of level 13
+  level 13: a13=5 | r13_rec d13=e13-1, n13=131
+case 05 of level 20
+  level 20: a20=5 | r20_rec d20=e20-1, n20=201

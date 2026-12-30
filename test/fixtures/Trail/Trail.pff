@@ -1,0 +1,14 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\Trail.pen
+InputData=.\Trail Data.csdb
+Paradata=.\Trail.cslog
+
+[ExternalFiles]
+COPY_DICT=.\Trail Copy.csdb

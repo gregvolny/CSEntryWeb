@@ -1,0 +1,15 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: MOVES_DICT.P_NAME
+    conditions:
+      - questionText:
+          EN: <p>An empty name ends the roster</p>
+  - name: MOVES_DICT.P_LAST
+    conditions:
+      - questionText:
+          EN: <p>With 2 the visitors are asked about</p>

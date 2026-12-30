@@ -1,0 +1,90 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "COMMA_DICT",
+  "labels": [ { "text": "Comma" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "COMMA_LEVEL",
+      "labels": [ { "text": "Comma" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "ROW_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "PEOPLE_REC",
+          "labels": [ { "text": "People" } ],
+          "recordType": "1",
+          "occurrences": {
+            "required": false,
+            "maximum": 9,
+            "labels": [
+              { "occurrence": 1, "labels": [ { "text": "Head" } ] },
+              { "occurrence": 2, "labels": [ { "text": "Spouse" } ] },
+              { "occurrence": 3, "labels": [ { "text": "Eldest child" } ] }
+            ]
+          },
+          "items": [
+            { "name": "P_NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 10 },
+            {
+              "name": "P_SEX",
+              "labels": [ { "text": "Sex" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "P_SEX_VS1",
+                  "labels": [ { "text": "P_SEX" } ],
+                  "values": [
+                    { "labels": [ { "text": "Male" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "Female" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            { "name": "P_AGE", "labels": [ { "text": "Age" } ], "contentType": "numeric", "length": 3 },
+            { "name": "P_WORK", "labels": [ { "text": "Work" } ], "contentType": "numeric", "length": 2 }
+          ]
+        },
+        {
+          "name": "CROPS_REC",
+          "labels": [ { "text": "Crops" } ],
+          "recordType": "2",
+          "occurrences": { "required": false, "maximum": 30 },
+          "items": [
+            { "name": "C_NAME", "labels": [ { "text": "Crop" } ], "contentType": "alpha", "length": 8 },
+            {
+              "name": "C_AREA",
+              "labels": [ { "text": "Area" } ],
+              "contentType": "numeric",
+              "length": 5,
+              "decimals": 1,
+              "decimalMark": true,
+              "valueSets": [
+                {
+                  "name": "C_AREA_VS1",
+                  "labels": [ { "text": "C_AREA" } ],
+                  "values": [ { "labels": [ { "text": "Hectares" } ], "pairs": [ { "range": [ "0.5", "99.5" ] } ] } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

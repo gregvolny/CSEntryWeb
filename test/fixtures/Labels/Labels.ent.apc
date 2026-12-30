@@ -1,0 +1,30 @@
+// A test application of CSEntry Web (test/lines.test.mjs uses it). The lines of its two rosters have the labels of
+// the dictionary, in two languages. One roster repeats a record, the other an item.
+PROC GLOBAL
+
+// The second line of each roster gets the name of the head.
+PROC NAME
+
+postproc
+
+    if strip($) <> "" then
+        setocclabel(PERSON_REC_ROSTER(2), "[" + strip($) + "]");
+        setocclabel(SCORE_ROSTER(2), "<" + strip($) + ">");
+    endif;
+
+// 1: English, 2: French
+PROC TONGUE
+
+postproc
+
+    if $ = 1 then
+        setlanguage("EN");
+    elseif $ = 2 then
+        setlanguage("FR");
+    endif;
+
+PROC P_NAME
+
+    if strip($) = "" then
+        endgroup;
+    endif;

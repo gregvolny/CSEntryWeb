@@ -1,0 +1,46 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): fields with properties that are
+// not the default. The province chooses what logic does with them, so that one application is enough.
+// An empty name ends the persons, and the plots.
+PROC GLOBAL
+
+PROC HOUSE
+
+preproc
+
+    // as the form has them
+    set attributes(HOUSE, AGE) native;
+
+    if PROV = 90 then
+        // what is typed there cannot be read
+        set attributes(AGE) hidden;
+
+    elseif PROV = 91 then
+        // the form wants the Enter key in AGE and not in HOUSE; this turns it round
+        set attributes(HOUSE) return;
+        set attributes(AGE) autoskip;
+    endif;
+
+PROC AGE
+
+postproc
+
+    if PROV = 92 then
+        savepartial();
+    endif;
+
+PROC TWICE
+
+preproc
+
+    // (a protected field: only logic writes it)
+    $ = AGE * 2;
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC PL_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;

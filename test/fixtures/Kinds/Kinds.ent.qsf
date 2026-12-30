@@ -1,0 +1,11 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: KINDS_DICT.KIND_ID
+    conditions:
+      - questionText:
+          EN: <p>The number</p>

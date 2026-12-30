@@ -1,0 +1,33 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "VISITS_DICT",
+  "labels": [ { "text": "Visits" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "VISITS_LEVEL",
+      "labels": [ { "text": "Visits" } ],
+      "ids": {
+        "items": [
+          { "name": "VISIT_ID", "labels": [ { "text": "Number" } ], "contentType": "numeric", "start": 2, "length": 3, "zeroFill": true }
+        ]
+      },
+      "records": [
+        {
+          "name": "VISIT_REC",
+          "labels": [ { "text": "Visit Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "VISIT_NOTE", "labels": [ { "text": "Note" } ], "contentType": "alpha", "length": 40 }
+          ]
+        }
+      ]
+    }
+  ]
+}

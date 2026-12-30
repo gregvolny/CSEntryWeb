@@ -1,0 +1,107 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "NUMBERS_DICT",
+  "labels": [ { "text": "Numbers" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "NUMBERS_LEVEL",
+      "labels": [ { "text": "Numbers" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "HOUSE",
+            "labels": [ { "text": "House" } ],
+            "contentType": "numeric",
+            "length": 3,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "HEAD_REC",
+          "labels": [ { "text": "Head" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "SEX",
+              "labels": [ { "text": "Sex" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "SEX_VS1",
+                  "labels": [ { "text": "SEX" } ],
+                  "values": [
+                    { "labels": [ { "text": "Male" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "Female" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "KIDS",
+              "labels": [ { "text": "Children" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "KIDS_VS1",
+                  "labels": [ { "text": "KIDS" } ],
+                  "values": [ { "labels": [ { "text": "0 to 5" } ], "pairs": [ { "range": [ "0", "5" ] } ] } ]
+                }
+              ]
+            },
+            {
+              "name": "STRICT",
+              "labels": [ { "text": "Strict" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "STRICT_VS1",
+                  "labels": [ { "text": "STRICT" } ],
+                  "values": [ { "labels": [ { "text": "1 to 3" } ], "pairs": [ { "range": [ "1", "3" ] } ] } ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PERSON_REC",
+          "labels": [ { "text": "Persons" } ],
+          "recordType": "2",
+          "occurrences": { "required": false, "maximum": 4 },
+          "items": [
+            { "name": "P_LINE", "labels": [ { "text": "Line" } ], "contentType": "numeric", "length": 2 },
+            { "name": "P_NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 10 },
+            { "name": "P_AGE", "labels": [ { "text": "Age" } ], "contentType": "numeric", "length": 2 }
+          ]
+        },
+        {
+          "name": "PLOT_REC",
+          "labels": [ { "text": "Plots" } ],
+          "recordType": "3",
+          "occurrences": { "required": false, "maximum": 5 },
+          "items": [
+            { "name": "PL_LINE", "labels": [ { "text": "Line" } ], "contentType": "numeric", "length": 2 },
+            {
+              "name": "PL_NAME",
+              "labels": [ { "text": "Name of the plot" } ],
+              "contentType": "alpha",
+              "length": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

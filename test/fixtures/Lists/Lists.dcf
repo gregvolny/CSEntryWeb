@@ -1,0 +1,209 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "LISTS_DICT",
+  "labels": [ { "text": "Lists" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "LISTS_LEVEL",
+      "labels": [ { "text": "Lists" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "LI_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 3,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "LISTS_REC",
+          "labels": [ { "text": "Lists" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "PLACE",
+              "labels": [ { "text": "Place" } ],
+              "contentType": "numeric",
+              "length": 2,
+              "valueSets": [
+                {
+                  "name": "PLACE_VS1",
+                  "labels": [ { "text": "PLACE" } ],
+                  "values": [
+                    { "labels": [ { "text": "Upper Ash" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "Lower Ash" } ], "pairs": [ { "value": "2" } ] },
+                    { "labels": [ { "text": "New Ash" } ], "pairs": [ { "value": "3" } ] },
+                    { "labels": [ { "text": "Old Ash" } ], "pairs": [ { "value": "4" } ] },
+                    { "labels": [ { "text": "Ash (Town)" } ], "pairs": [ { "value": "5" } ] },
+                    { "labels": [ { "text": "Upper Beech" } ], "pairs": [ { "value": "6" } ] },
+                    { "labels": [ { "text": "Lower Beech" } ], "pairs": [ { "value": "7" } ] },
+                    { "labels": [ { "text": "New Beech" } ], "pairs": [ { "value": "8" } ] },
+                    { "labels": [ { "text": "Old Beech" } ], "pairs": [ { "value": "9" } ] },
+                    { "labels": [ { "text": "Beech (Town)" } ], "pairs": [ { "value": "10" } ] },
+                    { "labels": [ { "text": "Upper Cedar" } ], "pairs": [ { "value": "11" } ] },
+                    { "labels": [ { "text": "Lower Cedar" } ], "pairs": [ { "value": "12" } ] },
+                    { "labels": [ { "text": "New Cedar" } ], "pairs": [ { "value": "13" } ] },
+                    { "labels": [ { "text": "Old Cedar" } ], "pairs": [ { "value": "14" } ] },
+                    { "labels": [ { "text": "Cedar (Town)" } ], "pairs": [ { "value": "15" } ] },
+                    { "labels": [ { "text": "Upper Elm" } ], "pairs": [ { "value": "16" } ] },
+                    { "labels": [ { "text": "Lower Elm" } ], "pairs": [ { "value": "17" } ] },
+                    { "labels": [ { "text": "New Elm" } ], "pairs": [ { "value": "18" } ] },
+                    { "labels": [ { "text": "Old Elm" } ], "pairs": [ { "value": "19" } ] },
+                    { "labels": [ { "text": "Elm (Town)" } ], "pairs": [ { "value": "20" } ] },
+                    { "labels": [ { "text": "Upper Fir" } ], "pairs": [ { "value": "21" } ] },
+                    { "labels": [ { "text": "Lower Fir" } ], "pairs": [ { "value": "22" } ] },
+                    { "labels": [ { "text": "New Fir" } ], "pairs": [ { "value": "23" } ] },
+                    { "labels": [ { "text": "Old Fir" } ], "pairs": [ { "value": "24" } ] },
+                    { "labels": [ { "text": "Fir (Town)" } ], "pairs": [ { "value": "25" } ] },
+                    { "labels": [ { "text": "Upper Hazel" } ], "pairs": [ { "value": "26" } ] },
+                    { "labels": [ { "text": "Lower Hazel" } ], "pairs": [ { "value": "27" } ] },
+                    { "labels": [ { "text": "New Hazel" } ], "pairs": [ { "value": "28" } ] },
+                    { "labels": [ { "text": "Old Hazel" } ], "pairs": [ { "value": "29" } ] },
+                    { "labels": [ { "text": "Hazel (Town)" } ], "pairs": [ { "value": "30" } ] },
+                    { "labels": [ { "text": "Upper Larch" } ], "pairs": [ { "value": "31" } ] },
+                    { "labels": [ { "text": "Lower Larch" } ], "pairs": [ { "value": "32" } ] },
+                    { "labels": [ { "text": "New Larch" } ], "pairs": [ { "value": "33" } ] },
+                    { "labels": [ { "text": "Old Larch" } ], "pairs": [ { "value": "34" } ] },
+                    { "labels": [ { "text": "Larch (Town)" } ], "pairs": [ { "value": "35" } ] },
+                    { "labels": [ { "text": "Upper Maple" } ], "pairs": [ { "value": "36" } ] },
+                    { "labels": [ { "text": "Lower Maple" } ], "pairs": [ { "value": "37" } ] },
+                    { "labels": [ { "text": "New Maple" } ], "pairs": [ { "value": "38" } ] },
+                    { "labels": [ { "text": "Old Maple" } ], "pairs": [ { "value": "39" } ] },
+                    { "labels": [ { "text": "Maple (Town)" } ], "pairs": [ { "value": "40" } ] },
+                    { "labels": [ { "text": "Upper Oak" } ], "pairs": [ { "value": "41" } ] },
+                    { "labels": [ { "text": "Lower Oak" } ], "pairs": [ { "value": "42" } ] },
+                    { "labels": [ { "text": "New Oak" } ], "pairs": [ { "value": "43" } ] },
+                    { "labels": [ { "text": "Old Oak" } ], "pairs": [ { "value": "44" } ] },
+                    { "labels": [ { "text": "Oak (Town)" } ], "pairs": [ { "value": "45" } ] },
+                    { "labels": [ { "text": "Upper Pine" } ], "pairs": [ { "value": "46" } ] },
+                    { "labels": [ { "text": "Lower Pine" } ], "pairs": [ { "value": "47" } ] },
+                    { "labels": [ { "text": "New Pine" } ], "pairs": [ { "value": "48" } ] },
+                    { "labels": [ { "text": "Old Pine" } ], "pairs": [ { "value": "49" } ] },
+                    { "labels": [ { "text": "Pine (Town)" } ], "pairs": [ { "value": "50" } ] },
+                    { "labels": [ { "text": "Upper Rowan" } ], "pairs": [ { "value": "51" } ] },
+                    { "labels": [ { "text": "Lower Rowan" } ], "pairs": [ { "value": "52" } ] },
+                    { "labels": [ { "text": "New Rowan" } ], "pairs": [ { "value": "53" } ] },
+                    { "labels": [ { "text": "Old Rowan" } ], "pairs": [ { "value": "54" } ] },
+                    { "labels": [ { "text": "Rowan (Town)" } ], "pairs": [ { "value": "55" } ] },
+                    { "labels": [ { "text": "Upper Willow" } ], "pairs": [ { "value": "56" } ] },
+                    { "labels": [ { "text": "Lower Willow" } ], "pairs": [ { "value": "57" } ] },
+                    { "labels": [ { "text": "New Willow" } ], "pairs": [ { "value": "58" } ] },
+                    { "labels": [ { "text": "Old Willow" } ], "pairs": [ { "value": "59" } ] },
+                    { "labels": [ { "text": "Willow (Town)" } ], "pairs": [ { "value": "60" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "SURE",
+              "labels": [ { "text": "Sure?" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "SURE_VS1",
+                  "labels": [ { "text": "SURE" } ],
+                  "values": [
+                    { "labels": [ { "text": "Yes" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "No" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "LETTERS",
+              "labels": [ { "text": "Letters" } ],
+              "contentType": "alpha",
+              "length": 2,
+              "valueSets": [
+                {
+                  "name": "LETTERS_VS1",
+                  "labels": [ { "text": "LETTERS" } ],
+                  "values": [
+                    { "labels": [ { "text": "By boat" } ], "pairs": [ { "value": "BO" } ] },
+                    { "labels": [ { "text": "By train" } ], "pairs": [ { "value": "TR" } ] },
+                    { "labels": [ { "text": "On foot" } ], "pairs": [ { "value": "FO" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "WORDS",
+              "labels": [ { "text": "Words" } ],
+              "contentType": "alpha",
+              "length": 16,
+              "valueSets": [
+                {
+                  "name": "WORDS_VS1",
+                  "labels": [ { "text": "WORDS" } ],
+                  "values": [
+                    { "labels": [ { "text": "Every day" } ], "pairs": [ { "value": "every single day" } ] },
+                    { "labels": [ { "text": "Sometimes" } ], "pairs": [ { "value": "now and then" } ] },
+                    { "labels": [ { "text": "Never" } ], "pairs": [ { "value": "never" } ] }
+                  ]
+                }
+              ]
+            },
+            { "name": "LI_NOTE", "labels": [ { "text": "Note" } ], "contentType": "alpha", "length": 10 },
+            {
+              "name": "COLOR",
+              "labels": [ { "text": "Color" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "COLOR_VS1",
+                  "labels": [ { "text": "COLOR" } ],
+                  "values": [
+                    {
+                      "labels": [ { "text": "Red house" } ],
+                      "image": "pictures/color-1.png",
+                      "pairs": [ { "value": "1" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Green tree" } ],
+                      "image": "pictures/color-2.png",
+                      "pairs": [ { "value": "2" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Blue lake" } ],
+                      "image": "pictures/color-3.png",
+                      "pairs": [ { "value": "3" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Yellow field" } ],
+                      "image": "pictures/color-4.png",
+                      "pairs": [ { "value": "4" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Grey stone" } ],
+                      "image": "pictures/color-5.png",
+                      "pairs": [ { "value": "5" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Brown road" } ],
+                      "image": "pictures/color-6.png",
+                      "pairs": [ { "value": "6" } ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "name": "LI_LAST", "labels": [ { "text": "Last" } ], "contentType": "alpha", "length": 10 }
+          ]
+        }
+      ]
+    }
+  ]
+}

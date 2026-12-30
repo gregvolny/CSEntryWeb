@@ -1,0 +1,11 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: WATCH_DICT.WATCH_ID
+    conditions:
+      - questionText:
+          EN: <p>Any number. The next field starts the watch.</p>

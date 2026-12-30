@@ -1,0 +1,200 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "SAMPLING_FRAME_DICT",
+  "labels": [ { "text": "Sampling Frame and Listing" } ],
+  "readOptimization": true,
+  "recordType": {
+    "start": 1,
+    "length": 1
+  },
+  "defaults": {
+    "decimalMark": true,
+    "zeroFill": false
+  },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "SAMPLING_FRAME_LEVEL",
+      "labels": [ { "text": "Sampling Frame" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "ID_DEP",
+            "labels": [ { "text": "Department" } ],
+            "contentType": "numeric",
+            "start": 2,
+            "length": 2,
+            "zeroFill": true
+          },
+          {
+            "name": "ID_COM",
+            "labels": [ { "text": "Commune" } ],
+            "contentType": "numeric",
+            "start": 4,
+            "length": 4,
+            "zeroFill": true
+          },
+          {
+            "name": "ID_SECCOM",
+            "labels": [ { "text": "Communal Section" } ],
+            "contentType": "alpha",
+            "start": 8,
+            "length": 10
+          },
+          {
+            "name": "ID_CLUSTER",
+            "labels": [ { "text": "Cluster" } ],
+            "contentType": "numeric",
+            "start": 18,
+            "length": 8,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "SAMPLING_FRAME_REC",
+          "labels": [ { "text": "Sampling Frame Record" } ],
+          "recordType": "1",
+          "occurrences": {
+            "required": true,
+            "maximum": 1
+          },
+          "items": [
+              {
+                "name": "SF_NAME",
+                "labels": [ { "text": "Cluster Name" } ],
+                "contentType": "alpha",
+                "length": 30
+              },
+              {
+                "name": "SF_HOUSEHOLDS",
+                "labels": [ { "text": "Expected Households" } ],
+                "contentType": "numeric",
+                "length": 4,
+                "zeroFill": false
+              }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LISTING_LEVEL",
+      "labels": [ { "text": "Listing" } ],
+      "independent": true,
+      "ids": {
+        "items": [
+          {
+            "name": "L_HHCODE",
+            "labels": [ { "text": "Household Code" } ],
+            "contentType": "alpha",
+            "start": 26,
+            "length": 10
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "LISTING_REC",
+          "labels": [ { "text": "Listing Record" } ],
+          "recordType": "2",
+          "occurrences": {
+            "required": true,
+            "maximum": 1
+          },
+          "items": [
+              {
+                "name": "L_CLUSTER",
+                "labels": [ { "text": "Cluster of the Household" } ],
+                "contentType": "numeric",
+                "length": 8,
+                "zeroFill": true
+              },
+              {
+                "name": "L_STATUS",
+                "labels": [ { "text": "Listing Status" } ],
+                "contentType": "numeric",
+                "length": 1,
+                "zeroFill": false
+              },
+              {
+                "name": "L_HEAD_NAME",
+                "labels": [ { "text": "Name of the Head of Household" } ],
+                "contentType": "alpha",
+                "length": 30
+              }
+          ]
+        },
+        {
+          "name": "LISTING_VISIT_REC",
+          "labels": [ { "text": "Listing Visit Record" } ],
+          "recordType": "3",
+          "occurrences": {
+            "required": false,
+            "maximum": 5
+          },
+          "items": [
+              {
+                "name": "LV_DATE",
+                "labels": [ { "text": "Visit Date" } ],
+                "contentType": "numeric",
+                "length": 8,
+                "zeroFill": false
+              },
+              {
+                "name": "LV_RESULT",
+                "labels": [ { "text": "Visit Result" } ],
+                "contentType": "numeric",
+                "length": 1,
+                "zeroFill": false
+              }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LISTING_MEMBER_LEVEL",
+      "labels": [ { "text": "Listing Member" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "LM_LINE",
+            "labels": [ { "text": "Line Number" } ],
+            "contentType": "numeric",
+            "start": 36,
+            "length": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "LISTING_MEMBER_REC",
+          "labels": [ { "text": "Listing Member Record" } ],
+          "recordType": "4",
+          "occurrences": {
+            "required": true,
+            "maximum": 1
+          },
+          "items": [
+              {
+                "name": "LM_NAME",
+                "labels": [ { "text": "Member Name" } ],
+                "contentType": "alpha",
+                "length": 30
+              },
+              {
+                "name": "LM_AGE",
+                "labels": [ { "text": "Member Age" } ],
+                "contentType": "numeric",
+                "length": 3,
+                "zeroFill": false
+              }
+          ]
+        }
+      ]
+    }
+  ]
+}

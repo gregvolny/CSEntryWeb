@@ -1,0 +1,102 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "CHOICES_DICT",
+  "labels": [ { "text": "Choices" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "CHOICES_LEVEL",
+      "labels": [ { "text": "Choices" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "CH_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "CHOICES_REC",
+          "labels": [ { "text": "Choices Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "CH_AGAIN",
+              "labels": [ { "text": "Number again" } ],
+              "contentType": "numeric",
+              "length": 2,
+              "zeroFill": true
+            },
+            {
+              "name": "INCOME",
+              "labels": [ { "text": "Income" } ],
+              "contentType": "numeric",
+              "length": 4,
+              "valueSets": [
+                {
+                  "name": "INCOME_VS1",
+                  "labels": [ { "text": "Income" } ],
+                  "values": [
+                    { "labels": [ { "text": "Up to 1000" } ], "pairs": [ { "range": [ "0", "1000" ] } ] },
+                    { "labels": [ { "text": "More" } ], "pairs": [ { "value": "5000" } ] },
+                    {
+                      "labels": [ { "text": "Does not say" } ],
+                      "pairs": [ { "value": "9999" } ],
+                      "special": "refused"
+                    }
+                  ]
+                },
+                {
+                  "name": "INCOME_VS2",
+                  "labels": [ { "text": "Income in words" } ],
+                  "values": [
+                    { "labels": [ { "text": "Little" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "Much" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "CONTENT",
+              "labels": [ { "text": "Content" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "CONTENT_VS1",
+                  "labels": [ { "text": "Content" } ],
+                  "values": [
+                    { "labels": [ { "text": "Yes" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "No" } ], "pairs": [ { "value": "2" } ] },
+                    {
+                      "labels": [ { "text": "Does not say" } ],
+                      "pairs": [ { "value": "9" } ],
+                      "special": "refused"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "CHOSEN",
+              "labels": [ { "text": "Chosen places" } ],
+              "contentType": "alpha",
+              "length": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "KEYS_DICT",
+  "labels": [ { "text": "Keys" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "KEYS_LEVEL",
+      "labels": [ { "text": "Keys" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "KY_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "KEYS_REC",
+          "labels": [ { "text": "Keys" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "FIRST", "labels": [ { "text": "First" } ], "contentType": "alpha", "length": 10 },
+            { "name": "SECOND", "labels": [ { "text": "Second" } ], "contentType": "alpha", "length": 10 },
+            { "name": "AMOUNT", "labels": [ { "text": "Amount" } ], "contentType": "numeric", "length": 3 },
+            {
+              "name": "CHOICE",
+              "labels": [ { "text": "Choice" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "CHOICE_VS1",
+                  "labels": [ { "text": "CHOICE" } ],
+                  "values": [
+                    { "labels": [ { "text": "Yes" } ], "pairs": [ { "value": "1" } ] },
+                    { "labels": [ { "text": "No" } ], "pairs": [ { "value": "2" } ] }
+                  ]
+                }
+              ]
+            },
+            { "name": "LAST", "labels": [ { "text": "Last" } ], "contentType": "alpha", "length": 10 }
+          ]
+        },
+        {
+          "name": "PERSON_REC",
+          "labels": [ { "text": "Persons" } ],
+          "recordType": "2",
+          "occurrences": { "required": false, "maximum": 4 },
+          "items": [
+            { "name": "K_NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 8 },
+            { "name": "K_AGE", "labels": [ { "text": "Age" } ], "contentType": "numeric", "length": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

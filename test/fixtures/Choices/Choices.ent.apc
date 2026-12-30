@@ -1,0 +1,44 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): refusals that are only offered
+// when the operator asks for them, codes that mean something else in the case number 2, a list of cases out of which
+// several can be chosen, and a mistake: in the case number 3 the protected field CH_AGAIN does not get a value.
+PROC GLOBAL
+
+string names;
+
+PROC CH_AGAIN
+
+preproc
+
+    if CH_ID <> 3 then
+        CH_AGAIN = CH_ID;
+    endif;
+
+PROC INCOME
+
+preproc
+
+    if CH_ID = 2 then
+        setvalueset(INCOME, INCOME_VS2);
+    else
+        setvalueset(INCOME, INCOME_VS1);
+    endif;
+
+PROC CHOSEN
+
+preproc
+
+    if not loadcase(PLACES_DICT, "01") then
+        PLACE_ID = 1; PLACE_NAME = "Praia"; writecase(PLACES_DICT);
+        PLACE_ID = 2; PLACE_NAME = "Mindelo"; writecase(PLACES_DICT);
+        PLACE_ID = 3; PLACE_NAME = "Assomada"; writecase(PLACES_DICT);
+    endif;
+
+    names = "";
+
+    if selcase("Choose the places", PLACES_DICT, "") include(PLACE_NAME) multiple then
+        for PLACES_DICT do
+            names = concat(names, " ", strip(PLACE_NAME));
+        enddo;
+    endif;
+
+    CHOSEN = maketext("%d:%s", nmembers(PLACES_DICT), names);

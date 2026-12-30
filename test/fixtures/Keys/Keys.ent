@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "KEYS",
+  "label": "Keys (logic that sees every key, and a userbar)",
+  "dictionaries": [ { "type": "input", "path": "Keys.dcf", "parent": "Keys.fmf" } ],
+  "forms": [ "Keys.fmf" ],
+  "questionText": [ "Keys.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Keys.ent.apc" } ],
+  "messages": [ "Keys.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

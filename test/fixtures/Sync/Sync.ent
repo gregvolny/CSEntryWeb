@@ -1,0 +1,29 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "SYNC",
+  "label": "Sync (functions that synchronize with a server)",
+  "dictionaries": [
+    { "type": "input", "path": "Sync.dcf", "parent": "Sync.fmf" },
+    { "type": "external", "path": "Visits.dcf" }
+  ],
+  "forms": [ "Sync.fmf" ],
+  "questionText": [ "Sync.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Sync.ent.apc" } ],
+  "messages": [ "Sync.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

@@ -790,10 +790,77 @@ function getFormStyles() {
             color: #666;
         }
         
+        .app-list-item .app-expand {
+            font-size: 16px;
+            color: #666;
+            margin-left: 8px;
+        }
+        
         .app-list-empty {
             text-align: center;
             padding: 40px;
             color: #666;
+        }
+        
+        /* PFF Selection Dialog */
+        .pff-selection-dialog {
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            width: 500px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-name-header {
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border-bottom: 1px solid var(--mfc-border);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .pff-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .pff-list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        
+        .pff-list-item:hover {
+            background: #f0f7ff;
+        }
+        
+        .pff-list-item .pff-icon {
+            font-size: 20px;
+            margin-right: 12px;
+        }
+        
+        .pff-list-item .pff-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .pff-list-item .pff-name {
+            font-size: 13px;
+        }
+        
+        .pff-list-item .pff-badge {
+            background: var(--mfc-selection);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
         }
         
         /* CSWeb Dialog */

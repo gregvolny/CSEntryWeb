@@ -1,0 +1,27 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): the operator controls it, that is,
+// goes from field to field in any order. It has a block, and texts for the level, the forms, the block and fields.
+// An empty name ends the persons, and the plots.
+PROC GLOBAL
+
+PROC TWICE
+
+preproc
+
+    $ = AGE * 2;
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC PL_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC PLOT_SIZE
+
+preproc
+
+    // (runs when the block is entered with the Enter key, and not when the plus key skips to it)
+    PL_YEARS = 7;

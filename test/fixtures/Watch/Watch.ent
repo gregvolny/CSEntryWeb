@@ -1,0 +1,28 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "WATCH",
+  "label": "Watch (the position, in the background)",
+  "dictionaries": [
+    { "type": "input", "path": "Watch.dcf", "parent": "Watch.fmf" }
+  ],
+  "forms": [ "Watch.fmf" ],
+  "questionText": [ "Watch.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Watch.ent.apc" } ],
+  "messages": [ "Watch.ent.mgf" ],
+  "logicSettings": {
+    "version": 2.0,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

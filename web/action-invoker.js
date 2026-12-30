@@ -726,50 +726,171 @@ class CSProActionInvoker {
         };
         
         // ====================================================================
-        // Settings Namespace
+        // Settings Namespace - Uses SQLite in OPFS for persistent storage
+        // This matches native CSPro behavior with CommonStore.db
         // ====================================================================
         this.Settings = {
+            // Internal: Get the SQLite settings store
+            _getStore: () => {
+                if (typeof window.sqliteSettingsStore !== 'undefined') {
+                    return window.sqliteSettingsStore;
+                }
+                console.warn('[CSProActionInvoker.Settings] SQLite store not available, falling back to localStorage');
+                return null;
+            },
+            
             getValue: (args) => {
                 if (self._isWebMode) {
                     const key = args?.key || args;
-                    if (typeof key === 'string') {
+                    const source = args?.source || 'UserSettings';
+                    
+                    if (typeof key !== 'string') return null;
+                    
+                    // Try SQLite store first (sync fallback - returns cached value or null)
+                    const store = self.Settings._getStore();
+                    if (store && store.initialized && store.db) {
                         try {
-                            return localStorage.getItem(`cspro_setting_${key}`);
-                        } catch (e) { return null; }
+                            const table = store._sanitizeTableName(source);
+                            const stmt = store.db.prepare(`SELECT value FROM "${table}" WHERE key = ?`);
+                            stmt.bind([key]);
+                            if (stmt.step()) {
+                                const row = stmt.getAsObject();
+                                stmt.free();
+                                return row.value;
+                            }
+                            stmt.free();
+                            return args?.value ?? null; // Return default value if provided
+                        } catch (e) {
+                            console.warn('[Settings.getValue] SQLite error:', e);
+                        }
                     }
-                    return null;
+                    
+                    // Fallback to localStorage for backwards compatibility
+                    try {
+                        const value = localStorage.getItem(`cspro_setting_${source}_${key}`);
+                        return value ?? (args?.value ?? null);
+                    } catch (e) { 
+                        return args?.value ?? null; 
+                    }
                 }
                 return NativeActionInvokerImpl.processResponse(
                     NativeActionInvokerImpl.run(
                         NativeActionInvokerImpl.createMessage(64779, self.accessToken, args)));
             },
-            getValueAsync: (args) => {
-                if (self._isWebMode) return Promise.resolve(self.Settings.getValue(args));
+            
+            getValueAsync: async (args) => {
+                if (self._isWebMode) {
+                    const key = args?.key || args;
+                    const source = args?.source || 'UserSettings';
+                    
+                    if (typeof key !== 'string') return null;
+                    
+                    // Use SQLite store (async)
+                    const store = self.Settings._getStore();
+                    if (store) {
+                        try {
+                            const value = await store.getValue(key, source);
+                            return value ?? (args?.value ?? null); // Return default value if provided
+                        } catch (e) {
+                            console.warn('[Settings.getValueAsync] SQLite error:', e);
+                        }
+                    }
+                    
+                    // Fallback to localStorage
+                    try {
+                        const value = localStorage.getItem(`cspro_setting_${source}_${key}`);
+                        return value ?? (args?.value ?? null);
+                    } catch (e) { 
+                        return args?.value ?? null; 
+                    }
+                }
                 return NativeActionInvokerImpl.runAsync(
                     NativeActionInvokerImpl.createMessage(64779, self.accessToken, args))
                     .then(NativeActionInvokerImpl.processResponse);
             },
+            
             putValue: (args) => {
                 if (self._isWebMode) {
                     const key = args?.key;
                     const value = args?.value;
-                    if (typeof key === 'string') {
+                    const source = args?.source || 'UserSettings';
+                    
+                    if (typeof key !== 'string') return null;
+                    
+                    // Try SQLite store first (sync operation)
+                    const store = self.Settings._getStore();
+                    if (store && store.initialized && store.db) {
                         try {
+                            const table = store._sanitizeTableName(source);
+                            // Ensure table exists
+                            store.db.run(`
+                                CREATE TABLE IF NOT EXISTS "${table}" (
+                                    key TEXT PRIMARY KEY NOT NULL,
+                                    value TEXT
+                                )
+                            `);
+                            
                             if (value === null || value === undefined) {
-                                localStorage.removeItem(`cspro_setting_${key}`);
+                                store.db.run(`DELETE FROM "${table}" WHERE key = ?`, [key]);
                             } else {
-                                localStorage.setItem(`cspro_setting_${key}`, String(value));
+                                store.db.run(`
+                                    INSERT INTO "${table}" (key, value) VALUES (?, ?)
+                                    ON CONFLICT(key) DO UPDATE SET value = excluded.value
+                                `, [key, String(value)]);
                             }
-                        } catch (e) {}
+                            
+                            // Save to OPFS asynchronously (fire and forget for sync method)
+                            store._saveToOPFS().catch(e => console.warn('[Settings.putValue] OPFS save error:', e));
+                            return undefined; // Match native behavior
+                        } catch (e) {
+                            console.warn('[Settings.putValue] SQLite error:', e);
+                        }
                     }
-                    return null;
+                    
+                    // Fallback to localStorage
+                    try {
+                        if (value === null || value === undefined) {
+                            localStorage.removeItem(`cspro_setting_${source}_${key}`);
+                        } else {
+                            localStorage.setItem(`cspro_setting_${source}_${key}`, String(value));
+                        }
+                    } catch (e) {}
+                    return undefined;
                 }
                 return NativeActionInvokerImpl.processResponse(
                     NativeActionInvokerImpl.run(
                         NativeActionInvokerImpl.createMessage(17067, self.accessToken, args)));
             },
-            putValueAsync: (args) => {
-                if (self._isWebMode) return Promise.resolve(self.Settings.putValue(args));
+            
+            putValueAsync: async (args) => {
+                if (self._isWebMode) {
+                    const key = args?.key;
+                    const value = args?.value;
+                    const source = args?.source || 'UserSettings';
+                    
+                    if (typeof key !== 'string') return null;
+                    
+                    // Use SQLite store (async)
+                    const store = self.Settings._getStore();
+                    if (store) {
+                        try {
+                            await store.putValue(key, value, source);
+                            return undefined; // Match native behavior
+                        } catch (e) {
+                            console.warn('[Settings.putValueAsync] SQLite error:', e);
+                        }
+                    }
+                    
+                    // Fallback to localStorage
+                    try {
+                        if (value === null || value === undefined) {
+                            localStorage.removeItem(`cspro_setting_${source}_${key}`);
+                        } else {
+                            localStorage.setItem(`cspro_setting_${source}_${key}`, String(value));
+                        }
+                    } catch (e) {}
+                    return undefined;
+                }
                 return NativeActionInvokerImpl.runAsync(
                     NativeActionInvokerImpl.createMessage(17067, self.accessToken, args))
                     .then(NativeActionInvokerImpl.processResponse);
@@ -897,10 +1018,14 @@ class CSProActionInvoker {
                 if (self._isWebMode) {
                     const message = typeof args === 'string' ? args : (args?.message || '');
                     const title = args?.title || '';
-                    if (title) {
-                        alert(`${title}\n\n${message}`);
+                    // Use CSPro HTML dialog instead of native alert()
+                    if (typeof window.CSProDialogHandler !== 'undefined' &&
+                        typeof window.CSProDialogHandler.showModalDialogAsync === 'function') {
+                        window.CSProDialogHandler.showModalDialogAsync(title, message, 0);
+                    } else if (typeof window.CSProDialogIntegration !== 'undefined') {
+                        window.CSProDialogIntegration.showAlert(message, title);
                     } else {
-                        alert(message);
+                        console.log(`[CSPro Alert] ${title ? title + ': ' : ''}${message}`);
                     }
                     return null;
                 }
@@ -908,8 +1033,21 @@ class CSProActionInvoker {
                     NativeActionInvokerImpl.run(
                         NativeActionInvokerImpl.createMessage(48073, self.accessToken, args)));
             },
-            alertAsync: (args) => {
-                if (self._isWebMode) return Promise.resolve(self.UI.alert(args));
+            alertAsync: async (args) => {
+                if (self._isWebMode) {
+                    const message = typeof args === 'string' ? args : (args?.message || '');
+                    const title = args?.title || '';
+                    // Use CSPro HTML dialog instead of native alert()
+                    if (typeof window.CSProDialogHandler !== 'undefined' &&
+                        typeof window.CSProDialogHandler.showModalDialogAsync === 'function') {
+                        await window.CSProDialogHandler.showModalDialogAsync(title, message, 0);
+                    } else if (typeof window.CSProDialogIntegration !== 'undefined') {
+                        await window.CSProDialogIntegration.showAlert(message, title);
+                    } else {
+                        console.log(`[CSPro Alert] ${title ? title + ': ' : ''}${message}`);
+                    }
+                    return null;
+                }
                 return NativeActionInvokerImpl.runAsync(
                     NativeActionInvokerImpl.createMessage(48073, self.accessToken, args))
                     .then(NativeActionInvokerImpl.processResponse);

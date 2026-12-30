@@ -1,0 +1,14 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): a roster that goes across, with
+// two fields in one cell, and one that goes down. Both are longer than what the form shows of them.
+// An empty name ends the people, and the crops.
+PROC GLOBAL
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC C_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;

@@ -1,0 +1,56 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "MOVESFREE",
+  "label": "MovesFree (rosters whose lines logic moves; the operator leads)",
+  "dictionaries": [
+    {
+      "type": "input",
+      "path": "Moves.dcf",
+      "parent": "MovesFree.fmf"
+    },
+    {
+      "type": "external",
+      "path": "Visitors.dcf",
+      "parent": "Visitors.fmf"
+    }
+  ],
+  "forms": [
+    "MovesFree.fmf",
+    "Visitors.fmf"
+  ],
+  "questionText": [
+    "Moves.ent.qsf"
+  ],
+  "code": [
+    {
+      "type": "main",
+      "path": "Moves.ent.apc"
+    }
+  ],
+  "messages": [
+    "Moves.ent.mgf"
+  ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": {
+      "symbols": false
+    },
+    "actionInvoker": {
+      "accessFromExternalCaller": "promptIfNoValidAccessToken",
+      "convertResultsForLogic": true
+    }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": {
+      "operatorEnabled": true
+    },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

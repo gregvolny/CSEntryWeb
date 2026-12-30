@@ -1,0 +1,10 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\Order.pen
+InputData=.\Order Data.csdb

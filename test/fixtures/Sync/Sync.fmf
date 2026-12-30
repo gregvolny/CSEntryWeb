@@ -1,0 +1,54 @@
+[FormFile]
+Version=CSPro 8.0
+Name=SYNC_FF
+Label=Sync
+DefaultTextFont=-013 0000 0000 0000 0700 0000 0000 0000 0000 0000 0000 0000 0000 Arial
+FieldEntryFont=0018 0000 0000 0000 0600 0000 0000 0000 0000 0000 0000 0000 0000 Courier New
+Type=SystemControlled
+
+[Dictionaries]
+File=.\Sync.dcf
+
+[Form]
+Name=FORM000
+Label=Sync
+Level=1
+Size=900,130
+
+Item=SYNC_ID
+Item=SYNC_COMMENT
+
+[EndForm]
+
+[Level]
+Name=SYNC_LEVEL
+Label=Sync
+
+[Group]
+Required=Yes
+Name=IDS0_EDT
+Label=(Id Items)
+Form=1
+Max=1
+
+[Field]
+Name=SYNC_ID
+Position=140,20,188,40
+Item=SYNC_ID,SYNC_DICT
+Form=1
+
+[Text]
+Position=20,22,120,38
+Text=Number
+
+[Field]
+Name=SYNC_COMMENT
+Position=140,50,620,70
+Item=SYNC_COMMENT,SYNC_DICT
+Form=1
+
+[Text]
+Position=20,52,120,68
+Text=Comment
+
+[EndGroup]

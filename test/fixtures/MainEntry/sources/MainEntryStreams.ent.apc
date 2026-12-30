@@ -1,0 +1,506 @@
+// MainEntryStreams: the self-driving entry application of MainEntry (the same form file, MainEntry.ent.template with this
+// logic file) for the main dictionary WITH the option, IndependentLevels_UC2.dcf, whose LISTING_LEVEL is independent: a case
+// is a frame case (SAMPLING_FRAME_LEVEL) or a listing case (LISTING_LEVEL and its members, LISTING_MEMBER_LEVEL). Every field's
+// preproc gives the field its value and ends with noinput, endgroup leaves the visit records and endlevel leaves the member
+// level when the scenario has entered all of its members (decision D-14 (a), design section 8.2). The scenario is the first
+// word of the PFF's Parameter; the PFF's StartLevel= names the level of the case (design section 5.4).
+//
+// What the application sees is written to results.txt, never shown; a system message (such as 10118 or 10121) is written
+// there too by OnSystemMessage, which suppresses it (in entry a message is a message box that nobody would answer). The
+// runner compares results.txt and the cases of the data file with main\entry\expected\MainEntry.<scenario>.txt.
+//
+// The scenarios, on the data that main\BuildMainData.js writes with shape=entry-streams (frames 42 to 44, households
+// HH00000001 to HH00000004 as cases of their own):
+//   add-frame        adds frame 46: the flow never reaches the listing level, which is not part of a frame case
+//   add-listing      StartLevel=LISTING_LEVEL: adds household HH00000005 with two visit records and two members; level 1's
+//                    PROCs and forms are never visited, the frame's items are blank, the key is the household's
+//   modify-listing   StartMode=Modify;HH00000004 with StartLevel=LISTING_LEVEL: the head's name of the household changes
+//   modify-frame     StartMode=Modify;050012SEC000000300000044 with StartLevel=SAMPLING_FRAME_LEVEL (stage 5, the review of
+//                    stage 4, finding A): frame 44's name changes; no field takes the focus, so the case is modified to its
+//                    end within the first step, and no system message may come (the stage-3 code gave 91190 "The requested
+//                    node is no longer available ..." at the tail of level 0)
+//   partial-listing  adds household HH00000006 and waits for the name of member 2, which the runner types, and for its age,
+//                    where the runner saves the case partially (the Save command; savepartial cannot do it here: the flow
+//                    runs before CSEntry is in add mode, and Save needs a changed case) and stops; the partial-save reference
+//                    has the member's level key relative to the household (02); the runner then modifies the case and
+//                    answers the resume question, and the flow waits at the same field
+//   notes-listing    adds household HH00000007 with one member, a note on the head's name (the root) and one on the member's
+//                    name (level key 01)
+//   note-outside     adds household HH00000008: a field note on the frame's name (a level-1 item) gives 10121
+//   move-outside     adds household HH00000009: a move to the frame's name (a level-1 field) gives 10118 and is ignored
+//   endlevel-root-head  StartLevel=LISTING_LEVEL: endlevel in the preproc of the root (the head of the case) ends the case,
+//                    which is not written, as endlevel in the preproc of level 1 does
+//   endlevel-root-field adds household HH00000011 and ends it with endlevel in the postproc of a field of the root: the case
+//                    is written with what was entered, without visits and members
+//   autoadd-listing  StartLevel=LISTING_LEVEL without AutoAdd=No: adds households HH00000012 and HH00000013, one after the
+//                    other in the same session (the flow goes back to level 0's head and then to the root's head), and
+//                    stops at the head of the third
+//   chooser-add      (driven by the runner through the level chooser of Add) adds household HH00000010, no member, and in
+//                    the next session (the context menu's Add Case: Listing) household HH00000014
+//   insert-node      (driven by the runner through the case listing: Insert Level Occ) a member (line 9) is inserted into
+//                    HH00000003 before member 2
+//   add-node         (the same: Add Level Occ) a member (line 9) is added at the end of HH00000002
+// The scenarios that the runner drives run in a visible CSEntry (not /autorun), through CSEntryUi.ps1.
+PROC GLOBAL
+
+File results;
+string scenario;
+numeric planned_members, planned_visits;
+numeric members_entered;
+numeric member_nodes_reached, entering_new_member, last_member_node;
+numeric households_started;
+numeric sessions_run; // the sessions of the CSEntry run (globals keep their values from one session to the next)
+string household_to_enter;
+numeric cluster_to_enter;
+string seccom_to_enter;
+
+// each line is written and the file closed at once, so that a run that is stopped leaves every line it reached
+function WriteResult(string text)
+    setfile(results, "results.txt", append);
+    filewrite(results, "%s | %s", scenario, text);
+    close(results);
+end;
+
+// a system message is written to results.txt and not shown
+function OnSystemMessage(numeric message_number, numeric message_type, string message_text)
+    WriteResult(maketext("  system message %d: %s", message_number, message_text));
+    OnSystemMessage = 0;
+end;
+
+// the field that the flow visits, and the occurrence
+function Visit()
+    WriteResult(maketext("  at %s occurrence %d", getsymbol(), curocc()));
+end;
+
+function string NumText(numeric value)
+    if value = notappl then
+        NumText = "notappl";
+    elseif value = missing then
+        NumText = "missing";
+    else
+        NumText = maketext("%d", value);
+    endif;
+end;
+
+function string CaseText()
+    CaseText = maketext("key=[%s] currentkey=[%s] uuid=[%s] label=[%s] partial=%d key(frame)=[%s] key(listing)=[%s]",
+                        key(SAMPLING_FRAME_DICT), currentkey(SAMPLING_FRAME_DICT), uuid(SAMPLING_FRAME_DICT),
+                        getcaselabel(SAMPLING_FRAME_DICT), ispartial(SAMPLING_FRAME_DICT),
+                        key(SAMPLING_FRAME_DICT(SAMPLING_FRAME_LEVEL)), key(SAMPLING_FRAME_DICT(LISTING_LEVEL)));
+end;
+
+// a move to a field of the first level, from a function of the application (a PROC of a level can only name a target of
+// its own level: compile error 553)
+function MoveToFrameName()
+    move to SF_NAME;
+end;
+
+// adding a case: true in add mode
+function numeric Adding()
+    Adding = ( demode() = 1 );
+end;
+
+// a node scenario (the runner inserted or added a member, and CSEntry advances to it): only the new member's fields are
+// given values and noinput; the fields of the visits and of the members read from the file are left to the advance of
+// CSEntry (the runner's Advance to End after the new member). In a modified case a field of a repeating group or of a lower
+// level is blank in the preproc of its level (and noinput on the ID field of a node read from the file empties the nodes
+// after it, as for any dictionary: see MainEntry.ent.apc), so the nodes are told apart by the order in which they come
+function numeric NodeScenario()
+    NodeScenario = ( scenario = "insert-node" or scenario = "add-node" );
+end;
+
+PROC MAIN_ENTRY_FF
+
+preproc
+
+    scenario = sysparm();
+
+    if pos(" ", scenario) > 0 then
+        scenario = scenario[1:pos(" ", scenario) - 1];
+    endif;
+
+    inc(sessions_run);
+    planned_members = 0;
+    planned_visits = 0;
+    cluster_to_enter = 0;
+
+    if scenario = "add-frame" then
+        cluster_to_enter = 46;
+        seccom_to_enter = "SEC0000005";
+    elseif scenario = "add-listing" then
+        household_to_enter = "HH00000005";
+        cluster_to_enter = 47;
+        planned_members = 2;
+        planned_visits = 2;
+    elseif scenario = "partial-listing" then
+        household_to_enter = "HH00000006";
+        cluster_to_enter = 48;
+        planned_members = 2;
+    elseif scenario = "notes-listing" then
+        household_to_enter = "HH00000007";
+        cluster_to_enter = 49;
+        planned_members = 1;
+    elseif scenario = "note-outside" then
+        household_to_enter = "HH00000008";
+        cluster_to_enter = 50;
+    elseif scenario = "move-outside" then
+        household_to_enter = "HH00000009";
+        cluster_to_enter = 51;
+    elseif scenario = "chooser-add" then
+        household_to_enter = "HH00000010";
+
+        if sessions_run > 1 then
+            household_to_enter = "HH00000014";
+        endif;
+
+        cluster_to_enter = 52;
+    elseif scenario = "endlevel-root-field" then
+        household_to_enter = "HH00000011";
+        cluster_to_enter = 53;
+    elseif scenario = "autoadd-listing" then
+        cluster_to_enter = 54;
+    elseif scenario = "insert-node" then
+        // HH00000003 has two visit records; the flow reaches member 1, the new member, members 2 and 3, and then a node after
+        // them, where the level ends
+        planned_visits = 2;
+        last_member_node = 5;
+    elseif scenario = "add-node" then
+        // HH00000002 has no visit record; member 1, the new member, then a node after them
+        planned_visits = 0;
+        last_member_node = 3;
+    endif;
+
+    member_nodes_reached = 0;
+    entering_new_member = 0;
+    households_started = 0;
+
+    WriteResult(maketext("L0 preproc mode=%d %s", demode(), CaseText()));
+
+postproc
+
+    WriteResult(maketext("L0 postproc %s", CaseText()));
+
+PROC SAMPLING_FRAME_LEVEL
+
+preproc
+
+    WriteResult(maketext("L1 preproc %s", CaseText()));
+
+postproc
+
+    WriteResult(maketext("L1 postproc %s SF_NAME=[%s] SF_HOUSEHOLDS=%s L_HHCODE=[%s]", CaseText(), strip(SF_NAME), NumText(SF_HOUSEHOLDS), strip(L_HHCODE)));
+
+PROC ID_DEP
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        ID_DEP = 5;
+    endif;
+
+    noinput;
+
+PROC ID_COM
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        ID_COM = 12;
+    endif;
+
+    noinput;
+
+PROC ID_SECCOM
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        ID_SECCOM = seccom_to_enter;
+    endif;
+
+    noinput;
+
+PROC ID_CLUSTER
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        ID_CLUSTER = cluster_to_enter;
+    endif;
+
+    noinput;
+
+PROC SF_NAME
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        SF_NAME = maketext("Cluster %d", cluster_to_enter);
+    elseif scenario = "modify-frame" then
+        SF_NAME = concat(strip(SF_NAME), " (modified)");
+    endif;
+
+    noinput;
+
+PROC SF_HOUSEHOLDS
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        SF_HOUSEHOLDS = 0;
+    endif;
+
+    noinput;
+
+PROC LISTING_LEVEL
+
+preproc
+
+    members_entered = 0;
+    inc(households_started);
+    WriteResult(maketext("L2 preproc %s L_HHCODE=[%s] frame ID_CLUSTER=%s SF_NAME=[%s]", CaseText(), strip(L_HHCODE), NumText(ID_CLUSTER), strip(SF_NAME)));
+
+    if scenario = "endlevel-root-head" then
+        WriteResult("L2 endlevel at the head of the root");
+        endlevel;
+    elseif scenario = "autoadd-listing" then
+        if households_started = 1 then
+            household_to_enter = "HH00000012";
+        elseif households_started = 2 then
+            household_to_enter = "HH00000013";
+        else
+            WriteResult(maketext("L2 stop at the head of household %d", households_started));
+            stop(1);
+        endif;
+    endif;
+
+postproc
+
+    WriteResult(maketext("L2 postproc %s L_HHCODE=[%s] L_HEAD_NAME=[%s] members=%d", CaseText(), strip(L_HHCODE), strip(L_HEAD_NAME), members_entered));
+
+PROC L_HHCODE
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        L_HHCODE = household_to_enter;
+    endif;
+
+    noinput;
+
+PROC L_CLUSTER
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        L_CLUSTER = cluster_to_enter;
+    endif;
+
+    noinput;
+
+PROC L_STATUS
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        L_STATUS = 1;
+    endif;
+
+    noinput;
+
+postproc
+
+    if scenario = "endlevel-root-field" then
+        WriteResult("  endlevel in the postproc of L_STATUS");
+        endlevel;
+    endif;
+
+PROC L_HEAD_NAME
+
+preproc
+
+    Visit();
+
+    if Adding() then
+        L_HEAD_NAME = maketext("Head of %s", strip(L_HHCODE));
+    elseif scenario = "modify-listing" then
+        L_HEAD_NAME = concat(strip(L_HEAD_NAME), " (modified)");
+    endif;
+
+    if scenario = "notes-listing" then
+        putnote("note on the head of the household");
+    elseif scenario = "note-outside" then
+        // SF_NAME is on the first level, which is not part of a listing case: 10121, and nothing is written
+        putnote("note on the name of the frame", SF_NAME);
+        WriteResult(maketext("  getnote(SF_NAME)=[%s]", getnote(SF_NAME)));
+    endif;
+
+    noinput;
+
+postproc
+
+    if scenario = "move-outside" then
+        // SF_NAME is on the first level, which is not part of a listing case: 10118, and the move is ignored
+        WriteResult("  move to SF_NAME");
+        MoveToFrameName();
+        WriteResult("  after the move");
+    endif;
+
+PROC LV_DATE
+
+preproc
+
+    Visit();
+
+    // (the visits of a case of a node scenario are left to the advance, which an occurrence after them ends)
+    if NodeScenario() then
+        if curocc() > planned_visits then
+            endgroup;
+        endif;
+
+        exit;
+    endif;
+
+    if curocc() > planned_visits then
+        endgroup;
+    endif;
+
+    if Adding() then
+        LV_DATE = 20261010 + curocc();
+    endif;
+
+    noinput;
+
+PROC LV_RESULT
+
+preproc
+
+    Visit();
+
+    if NodeScenario() then
+        exit;
+    endif;
+
+    if Adding() then
+        LV_RESULT = curocc();
+    endif;
+
+    noinput;
+
+PROC LISTING_MEMBER_LEVEL
+
+preproc
+
+    // a node scenario: the new member is the second member node that the flow reaches (inserted before member 2 of
+    // HH00000003, added after the only member of HH00000002); the node after the last member ends the level
+    if NodeScenario() then
+        inc(member_nodes_reached);
+        entering_new_member = ( member_nodes_reached = 2 );
+        WriteResult(maketext("L3 preproc member node %d of L_HHCODE=[%s] currentkey=[%s] new=%d", member_nodes_reached, strip(L_HHCODE), currentkey(SAMPLING_FRAME_DICT), entering_new_member));
+
+        if member_nodes_reached = last_member_node then
+            WriteResult("L3 endlevel after the last member");
+            endlevel;
+        endif;
+
+    else
+        if members_entered >= planned_members then
+            WriteResult(maketext("L3 endlevel after %d members", members_entered));
+            endlevel;
+        endif;
+
+        inc(members_entered);
+        WriteResult(maketext("L3 preproc member %d LM_LINE=%s of L_HHCODE=[%s] currentkey=[%s]", members_entered, NumText(LM_LINE), strip(L_HHCODE), currentkey(SAMPLING_FRAME_DICT)));
+    endif;
+
+postproc
+
+    WriteResult(maketext("L3 postproc LM_LINE=%s LM_NAME=[%s] LM_AGE=%s", NumText(LM_LINE), strip(LM_NAME), NumText(LM_AGE)));
+
+PROC LM_LINE
+
+preproc
+
+    Visit();
+
+    // (a node scenario: the new member gets line 9; the fields of the other members wait for the operator)
+    if NodeScenario() then
+        // after the new member, the members read from the file are passed over as an operator's Advance would do
+        if not entering_new_member then
+            if member_nodes_reached > 2 then
+                advance;
+            endif;
+
+            exit;
+        endif;
+
+        LM_LINE = 9;
+    elseif Adding() then
+        LM_LINE = members_entered;
+    endif;
+
+    noinput;
+
+PROC LM_NAME
+
+preproc
+
+    Visit();
+
+    if NodeScenario() and not entering_new_member then
+        exit;
+    endif;
+
+    if Adding() or NodeScenario() then
+        LM_NAME = maketext("Member %d of %s", LM_LINE, strip(L_HHCODE));
+    endif;
+
+    if scenario = "notes-listing" and LM_LINE = 1 then
+        putnote("note on the name of member 1");
+    endif;
+
+    // the operator's turn: the runner types the name of member 2 and presses Enter (so that the case has changed)
+    if scenario = "partial-listing" and LM_LINE = 2 then
+        WriteResult(maketext("  waiting at LM_NAME of member %d (mode %d)", LM_LINE, demode()));
+    else
+        noinput;
+    endif;
+
+PROC LM_AGE
+
+preproc
+
+    Visit();
+
+    if NodeScenario() and not entering_new_member then
+        exit;
+    endif;
+
+    if Adding() or NodeScenario() then
+        LM_AGE = 20 + LM_LINE;
+    endif;
+
+    // the operator's turn: the runner saves the case partially here, and stops
+    if scenario = "partial-listing" and LM_LINE = 2 then
+        WriteResult(maketext("  waiting at LM_AGE of member %d (mode %d) ispartial=%d", LM_LINE, demode(), ispartial(SAMPLING_FRAME_DICT)));
+    else
+        noinput;
+    endif;

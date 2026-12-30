@@ -1,0 +1,66 @@
+// A test application of CSEntry Web (test/device-functions.test.mjs and test/browser/smoke.mjs use it).
+// Each field takes its value, before the operator sees it, from one function of logic that needs
+// the device, so that a test can read in the field what the function gave.
+PROC GLOBAL
+
+Image picture;
+
+function HelloFromUserbar()
+    errmsg("The userbar works");
+end;
+
+PROC VISIT_ID
+
+postproc
+
+    userbar(clear);
+    userbar(add button, "Hello", HelloFromUserbar);
+    userbar(show);
+
+PROC PHOTO_RESULT
+
+preproc
+
+    if picture.takePhoto("Photograph the house") then
+        PHOTO_RESULT = maketext("photo %d x %d", picture.width(), picture.height());
+        picture.save("photo.jpg");
+    else
+        PHOTO_RESULT = "no photo";
+    endif;
+
+PROC SIGNATURE_RESULT
+
+preproc
+
+    if picture.captureSignature("Sign here") then
+        SIGNATURE_RESULT = maketext("signature %d x %d", picture.width(), picture.height());
+        picture.save("signature.png");
+    else
+        SIGNATURE_RESULT = "no signature";
+    endif;
+
+PROC BARCODE_RESULT
+
+preproc
+
+    BARCODE_RESULT = Barcode.read("Scan the barcode of the house");
+
+PROC DOCUMENT_RESULT
+
+preproc
+
+    // the action answers with { "path": ..., "name": ... }, or with nothing when no file was chosen
+    DOCUMENT_RESULT = CS.System.selectDocument(contentType := "text/plain");
+
+PROC POSITION_RESULT
+
+preproc
+
+    // an action of CSPro-DS: one reading, without the gps function of logic
+    POSITION_RESULT = CS.Geolocation.getCurrentPosition(timeout := 5000, desiredAccuracy := 50);
+
+PROC DEVICE_RESULT
+
+preproc
+
+    DEVICE_RESULT = maketext("os %d; language %s; connected %d; operator %s", getos(), getlanguage(), connection(), getoperatorid());

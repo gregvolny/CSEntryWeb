@@ -1,0 +1,15 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: DAYS_DICT.D_NAME
+    conditions:
+      - questionText:
+          EN: <p>Who is it? Leave it empty when there is nobody else.</p>
+  - name: DAYS_DICT.D_HOURS
+    conditions:
+      - questionText:
+          EN: <p>How many hours on ~~getocclabel()~~?</p>

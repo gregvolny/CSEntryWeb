@@ -1,0 +1,56 @@
+// A test application of CSEntry Web (test/unwritten-data.test.mjs and test/browser/storage.mjs use it).
+// A case is two fields, and it is saved when the second one is accepted. Logic then writes in three ways
+// that leave what was written in the memory of the engine: a line of a text file that stays open, a case
+// of another data file that is written without an index, and a persistent variable. The engine does the
+// same with the events of the paradata log.
+PROC GLOBAL
+
+file trailFile;
+numeric trailFileIsOpen = 0;
+
+// how many cases were entered on this device
+persistent numeric trailCases;
+
+// what the operator answered (it comes after trailCases, so the engine reads it after that one)
+persistent string trailAnswer;
+
+// for a page to call (CS.Logic.eval)
+function numeric TrailCaseCount()
+    exit trailCases;
+end;
+
+// asks while the engine is about to write a setting
+function string TrailAsk()
+    savesetting("trail-answer", maketext("answer %d", accept("Is anything missing?", "Yes", "No")));
+
+    trailAnswer = loadsetting("trail-answer");
+    exit trailAnswer;
+end;
+
+function string TrailLastAnswer()
+    exit trailAnswer;
+end;
+
+PROC TRAIL_TEXT
+
+postproc
+
+    if trailFileIsOpen = 0 then
+        setfile(trailFile, pathname(Application) + "trail.txt", append);
+        trailFileIsOpen = 1;
+    endif;
+
+    filewrite(trailFile, "case %03d: %s", TRAIL_ID, strip(TRAIL_TEXT));
+
+    // (a new case, with an identifier of its own)
+    clear(COPY_DICT);
+
+    COPY_ID = TRAIL_ID;
+    COPY_TEXT = TRAIL_TEXT;
+    writecase(COPY_DICT(noindex));
+
+    if trailCases = notappl then
+        trailCases = 0;
+    endif;
+
+    trailCases = trailCases + 1;

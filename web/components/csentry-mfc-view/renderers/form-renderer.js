@@ -10,16 +10,13 @@
 import { CAPTURE_TYPES } from '../utils/constants.js';
 
 // Import tick marks functionality from tickMarks modules
-import { 
+import {
     shouldShowTickMarks,
-    drawTickMarksWithLetterSpacing,
-    createTickMarkCanvas,
+    createTickMarkContainer,
     TICK_MARK_CONFIG
 } from '../tickMarks/index.js';
 
-import { measureCharWidth, calculateFieldWidth } from '../tickMarks/utils.js';
-
-/**
+import { measureCharWidth, calculateFieldWidth } from '../tickMarks/utils.js';/**
  * Render form with all elements (texts, fields, boxes, rosters)
  * @param {HTMLElement} container - Container element to render into
  * @param {Object} form - Form definition object
@@ -305,9 +302,9 @@ export function createTextInput(field, fieldIndex) {
         'integerPartLength:', field.integerPartLength,
         'alphaLength:', field.alphaLength);
     
-    // If tick marks should be shown, create a container with canvas
+    // If tick marks should be shown, use tickMarks module
     if (showTicks && fieldLength > 1) {
-        return createTickmarkInput(field, fieldIndex, isNumeric, fieldLength);
+        return createTickMarkContainer(field, fieldIndex, { isNumeric });
     }
     
     // Simple input without tick marks
@@ -331,109 +328,20 @@ export function createTextInput(field, fieldIndex) {
 }
 
 /**
- * Create input with MFC-style tick marks (canvas-based)
- * 
- * The tick marks should appear BETWEEN character positions to match MFC's appearance.
- * We use browser text metrics with letter-spacing to position characters, then draw
- * tick marks at the boundaries.
- * 
- * @param {Object} field - Field definition
- * @param {number} fieldIndex - Field index
- * @param {boolean} isNumeric - Whether field is numeric
- * @param {number} fieldLength - Field length in characters
- * @returns {HTMLDivElement} Container with input and tick mark canvas
+ * REMOVED: createTickmarkInput - Use tickMarks module instead
+ * All tick mark rendering logic is centralized in tickMarks/dom-elements.js
+ * Use createTickMarkContainer() from the tickMarks module for tick mark fields
  */
-function createTickmarkInput(field, fieldIndex, isNumeric, fieldLength) {
-    // Measure actual character width to match MFC GetTextExtent("0")
-    const CHAR_WIDTH = measureCharWidth();
-    const { SEP_SIZE, BORDER_WIDTH, FONT_FAMILY, FONT_SIZE, GRIDSEP_SIZE } = TICK_MARK_CONFIG;
-    const decimalPlaces = field.fractionalPartLength || field.decimalPlaces || 0;
-    
-    // In MFC:
-    // - Each character cell = charWidth + gap
-    // - Gap = 2 (spacing) + SEP_SIZE (tick mark width)
-    // - Tick marks drawn between character cells
-    const cellGap = 2 + SEP_SIZE;  // 3 pixels between characters
-    const cellWidth = CHAR_WIDTH + cellGap;  // Total width per character cell
-    
-    // Calculate container width: border + (chars * cellWidth) + padding
-    const inputPadding = 3;  // Left padding in input
-    const containerWidth = Math.ceil(2 + inputPadding + fieldLength * cellWidth + inputPadding);
-    const containerHeight = 20;
-    
-    const container = document.createElement('div');
-    container.className = 'form-field-tickmark-container';
-    container.dataset.fieldName = field.name;
-    container.dataset.fieldIndex = fieldIndex;
-    container.style.position = 'relative';
-    container.style.width = containerWidth + 'px';
-    container.style.height = containerHeight + 'px';
-    container.style.display = 'inline-block';
-    
-    // Create tick mark canvas (drawn BEHIND the input)
-    const canvas = document.createElement('canvas');
-    canvas.className = 'form-field-tick-canvas';
-    canvas.width = containerWidth;
-    canvas.height = containerHeight;
-    canvas.style.cssText = `
-        position: absolute;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: 1;
-    `;
-    
-    // Draw tick marks between character positions (uses imported function from tickMarks)
-    drawTickMarksWithLetterSpacing(canvas, fieldLength, CHAR_WIDTH, cellGap, inputPadding);
-    
-    container.appendChild(canvas);
-    
-    // Create input overlay with letter-spacing to space characters
-    // Input is ABOVE the canvas (z-index: 2) but with transparent background
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'form-field-tickmark-input' + (isNumeric ? ' numeric' : '');
-    input.dataset.fieldName = field.name;
-    input.dataset.fieldIndex = fieldIndex;
-    input.dataset.occurrence = '1';
-    input.dataset.isNumeric = isNumeric ? '1' : '0';
-    input.dataset.fieldLength = fieldLength;
-    input.maxLength = fieldLength + (decimalPlaces > 0 ? 1 : 0);
-    input.style.cssText = `
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 2;
-        background: transparent;
-        border: 1px solid #000;
-        box-sizing: border-box;
-        width: 100%;
-        height: 100%;
-        font-family: ${FONT_FAMILY};
-        font-size: ${FONT_SIZE};
-        padding: 0 ${inputPadding}px;
-        letter-spacing: ${cellGap}px;
-    `;
-    
-    // Handle protected/mirror fields (read-only)
-    if (field.isProtected || field.isMirror) {
-        input.readOnly = true;
-        input.classList.add('protected');
-    }
-
-    container.appendChild(input);
-    return container;
-}
 
 /**
  * Create numeric field with MFC-style tickmarks
+ * Uses tickMarks module for canonical implementation
  * @param {Object} field - Field definition
  * @param {number} fieldIndex - Field index
  * @returns {HTMLDivElement} Container with input and tickmarks
  */
 export function createNumericTickmarkInput(field, fieldIndex) {
-    const totalLength = (field.integerPartLength || 0) + (field.fractionalPartLength || 0);
-    return createTickmarkInput(field, fieldIndex, true, totalLength);
+    return createTickMarkContainer(field, fieldIndex, { isNumeric: true });
 }
 
 /**
@@ -555,44 +463,58 @@ export function createCheckboxGroup(field, fieldIndex, responses, onCheckboxChan
 }
 
 /**
- * Create dropdown select
+ * Create dropdown field - uses CSPro native dialog (NO HTML select element)
+ * In MFC CSEntry, DropDown capture always opens SelectDlg dialog, never shows inline select
  * @param {Object} field - Field definition
  * @param {number} fieldIndex - Field index
  * @param {Array} responses - Response options
  * @param {Function} onValueChange - Callback for value changes
- * @returns {HTMLSelectElement} Select element
+ * @returns {HTMLElement} Button or text input that opens dialog
+ */
+/**
+ * Create dropdown field - uses CSPro native dialog (NO HTML select element)
+ * In MFC CSEntry, DropDown capture always opens SelectDlg dialog, never shows inline select
+ * @param {Object} field - Field definition
+ * @param {number} fieldIndex - Field index
+ * @param {Array} responses - Response options
+ * @param {Function} onValueChange - Callback for value changes
+ * @returns {HTMLElement} Text input that opens dialog on click (mimics MFC behavior)
  */
 export function createDropdown(field, fieldIndex, responses, onValueChange) {
-    const select = document.createElement('select');
-    select.className = 'form-field-dropdown';
-    select.dataset.fieldName = field.name;
-    select.dataset.fieldIndex = fieldIndex;
-    select.dataset.captureType = 'dropdown';
-    select.dataset.occurrence = '1';
+    // MFC: DropDown shows as text input, opens SelectDlg on click
+    // This matches DEEdit behavior where dropdown looks like normal text field
+    // but opens dialog instead of allowing typing
     
-    const emptyOpt = document.createElement('option');
-    emptyOpt.value = '';
-    emptyOpt.textContent = '-- Select --';
-    select.appendChild(emptyOpt);
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'form-field-input form-field-dropdown';
+    input.dataset.fieldName = field.name;
+    input.dataset.fieldIndex = fieldIndex;
+    input.dataset.captureType = 'dropdown';
+    input.dataset.occurrence = '1';
     
-    responses.forEach((resp, idx) => {
-        const opt = document.createElement('option');
-        opt.value = resp.code;
-        opt.textContent = `${resp.code} - ${resp.label}`;
-        opt.dataset.responseIndex = idx;
-        select.appendChild(opt);
-    });
+    // Make readonly - user must use dialog to select (no typing)
+    input.readOnly = true;
+    input.style.cursor = 'pointer';
+    input.placeholder = '-- Select --';
     
-    select.addEventListener('change', () => {
-        if (onValueChange) onValueChange(field, select.value);
-    });
+    // Set width based on field length
+    if (field.length > 0) {
+        input.maxLength = field.length;
+        input.size = Math.max(10, field.length);
+        input.style.width = `${Math.max(150, field.length * 10)}px`;
+    }
+    
+    // Store responses for dialog handler (accessed by _onFieldClick)
+    input._responses = responses;
+    input._onValueChange = onValueChange;
     
     // Handle protected/mirror fields
     if (field.isProtected || field.isMirror) {
-        select.disabled = true;
+        input.disabled = true;
     }
 
-    return select;
+    return input;
 }
 
 /**
@@ -707,8 +629,10 @@ export function createFieldElement(field, fieldIndex, callbacks = {}) {
         return createCheckboxGroup(field, fieldIndex, responses, callbacks.onCheckboxChange);
     }
     
-    // Dropdown/ComboBox
+    // Dropdown/ComboBox - use CSPro native dialog (no inline HTML select)
+    // MFC CSEntry: DropDown and ComboBox both open SelectDlg dialog
     if ((captureType === CT.DropDown || captureType === CT.ComboBox) && responses.length > 0) {
+        // Return a container that will trigger showValueSetDialog when clicked
         return createDropdown(field, fieldIndex, responses, callbacks.onValueChange);
     }
     

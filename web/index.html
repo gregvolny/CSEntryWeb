@@ -3,10 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <title>CSEntry Web</title>
+
+    <script>
+        // An address with a user name and a password in it (https://name:password@…): no service worker answers for such a
+        // page. The browser knows both by now, so the page goes on at the address without them.
+        if( /^[^/]*:\/\/[^/]*@/.test(document.baseURI) )
+            location.replace(location.origin + location.pathname + location.search);
+    </script>
+
+    <!-- what a browser needs to install CSEntry Web as an application (see also sw.js); a site with a password gives it
+         only when it is asked with it -->
+    <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+    <meta name="theme-color" content="#0b5cad">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="icons/icon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" sizes="180x180">
+
     <style>
         html, body {
             margin: 0;
@@ -15,23 +29,153 @@
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         csentry-mfc-view {
             display: block;
             width: 100%;
             height: 100%;
         }
+
+        noscript, #cannotStart, #loading {
+            display: block;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
     </style>
-    
-    <!-- Action invoker for CSPro dialogs -->
-    <script src="action-invoker.js"></script>
 </head>
 <body>
-    <!-- CSEntry MFC-Style View - Port of Windows MFC CSEntry -->
-    <csentry-mfc-view id="csentry"></csentry-mfc-view>
+    <!-- CSEntry as it is on Windows; the CSPro engine runs in this page (see components/csentry-mfc-view/index.js) -->
+    <csentry-mfc-view id="csentry"><p id="loading">CSEntry Web is being loaded. If this takes longer than a minute, load the page again.</p></csentry-mfc-view>
+    <!-- (the text is seen until the modules have arrived, over a slow network for example: the element then shows itself) -->
 
-    <script type="module">
-        import './csentry-mfc-view-modular.js?v=20251201_0006';
+    <noscript><style>#loading { display: none; }</style>CSEntry Web needs JavaScript.</noscript>
+
+    <script>
+        // The page says itself what goes wrong, once its modules run. They do not when one of them did not arrive, or
+        // when they do not belong together (the server was being updated): the page would stay empty then, also the next
+        // time, if the browser keeps those files. So this script, which needs none of them, looks when all is loaded.
+        addEventListener('load', function() {
+            var view = document.getElementById('csentry');
+            var message = document.createElement('div');
+            var button = document.createElement('button');
+
+            // The files of a page come all from the kept copy, or all from the server (see sw.js). When a browser has
+            // changed the service worker while they were loaded, that is not so, and it is done once more.
+            if( isKept() ) {
+                if( ( !view.hasStarted || isMixed() ) && !sessionStorage.getItem('csentry-web.loadedAgain') ) {
+                    sessionStorage.setItem('csentry-web.loadedAgain', 'yes');
+                    location.reload();
+                    return;
+                }
+
+                sessionStorage.removeItem('csentry-web.loadedAgain');
+            }
+
+            if( view.hasStarted )
+                return;
+
+            message.id = 'cannotStart';
+            message.setAttribute('role', 'alert');
+
+            if( !( 'noModule' in document.createElement('script') ) ) {
+                message.textContent = 'This browser is too old for CSEntry Web. Use a current version of Chrome or Edge.';
+            }
+
+            else {
+                message.textContent = 'CSEntry Web could not start: some of its files did not arrive, or they do not belong together. ' +
+                                      'The applications and the data on this device are not affected. ';
+                button.type = 'button';
+                button.textContent = 'Load CSEntry Web from the server again';
+                message.appendChild(button);
+            }
+
+            button.onclick = function() {
+                button.disabled = true;
+
+                takeOtherVersion().then(function(isTaken) {
+                    if( isTaken )
+                        location.reload();
+
+                    else
+                        loadFromServer();
+                });
+            };
+
+            // Whether the browser has another version than the one that did not start here. That can be the repaired one, which
+            // it has downloaded meanwhile: it waits, and takes over now. And a page that did not come through the service
+            // worker (it was loaded with shift + reload) is not the one that the browser keeps.
+            function takeOtherVersion() {
+                if( !navigator.serviceWorker )
+                    return Promise.resolve(false);
+
+                return navigator.serviceWorker.getRegistration().then(function(registration) {
+                    var waiting = registration && registration.waiting;
+
+                    if( !waiting )
+                        return !!registration && !!registration.active && !isKept();
+
+                    return new Promise(function(resolve) {
+                        waiting.addEventListener('statechange', function() {
+                            if( waiting.state === 'activated' || waiting.state === 'redundant' )
+                                resolve(waiting.state === 'activated');
+                        });
+
+                        setTimeout(function() { resolve(false); }, 10000);
+                        waiting.postMessage({ type: 'csentry-activate' });
+                    });
+                }).catch(function() { return false; });
+            }
+
+            // (what is kept of the program, see sw.js, is only given up when the server answers)
+            function loadFromServer() {
+                fetch('sw.js', { cache: 'no-store' }).then(function(response) {
+                    if( !response.ok )
+                        throw new Error(response.status);
+
+                    return self.caches ? caches.keys() : [];
+                }).then(function(names) {
+                    return Promise.all(names.filter(function(name) {
+                        return name.indexOf('csentry-web-') === 0;
+                    }).map(function(name) {
+                        return caches.delete(name);
+                    }));
+                }).then(function() {
+                    // a browser also keeps files of its own accord, when the web server does not say how long it may
+                    return Promise.all(performance.getEntriesByType('resource').filter(function(file) {
+                        return /\.js$/.test(file.name) && file.name.indexOf(location.origin) === 0;
+                    }).map(function(file) {
+                        return fetch(file.name, { cache: 'reload' }).then(function(response) {
+                            return response.arrayBuffer();
+                        }).catch(function() { });
+                    }));
+                }).then(function() {
+                    location.reload();
+                }).catch(function() {
+                    button.disabled = false;
+                    button.textContent = 'The server does not answer. Try again';
+                });
+            }
+
+            view.style.display = 'none';
+            document.body.appendChild(message);
+        });
+
+        // whether the page came through the service worker
+        function isKept() {
+            var page = performance.getEntriesByType('navigation')[0];
+
+            return !!page && page.workerStart > 0;
+        }
+
+        // whether some of its modules did not
+        function isMixed() {
+            return performance.getEntriesByType('resource').some(function(file) {
+                return /\.js$/.test(file.name) && file.name.indexOf(location.origin) === 0 && file.workerStart === 0;
+            });
+        }
     </script>
+
+    <script type="module" src="components/csentry-mfc-view/index.js"></script>
 </body>
 </html>

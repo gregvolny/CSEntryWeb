@@ -1,0 +1,34 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "LIMITS_DICT",
+  "labels": [ { "text": "Limits" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "LIMITS_LEVEL",
+      "labels": [ { "text": "Limits" } ],
+      "ids": {
+        "items": [
+          { "name": "LIMITS_ID", "labels": [ { "text": "What to ask for" } ], "contentType": "numeric", "start": 2, "length": 3, "zeroFill": true }
+        ]
+      },
+      "records": [
+        {
+          "name": "LIMITS_REC",
+          "labels": [ { "text": "Limits Record" } ],
+          "recordType": "1",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            { "name": "LIMITS_RESULT", "labels": [ { "text": "What the application got" } ], "contentType": "alpha", "length": 200 },
+            { "name": "LIMITS_COMMENT", "labels": [ { "text": "Comment" } ], "contentType": "alpha", "length": 40 }
+          ]
+        }
+      ]
+    }
+  ]
+}

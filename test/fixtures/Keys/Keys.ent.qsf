@@ -1,0 +1,17 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: KEYS_DICT.KY_ID
+    conditions:
+      - questionText:
+          EN: <p>The number of the case</p>
+        helpText:
+          EN: <p>It has two digits</p>
+  - name: KEYS_DICT.LAST
+    conditions:
+      - questionText:
+          EN: <p>The last question</p>

@@ -1,0 +1,13 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\Choices.pen
+InputData=.\Choices Data.csdb
+
+[ExternalFiles]
+PLACES_DICT=.\Places.csdb

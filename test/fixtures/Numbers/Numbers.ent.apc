@@ -1,0 +1,14 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): numbers that count by themselves,
+// values that are out of range, and the question at the end of a case.
+// An empty name ends the persons, and the plots.
+PROC GLOBAL
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC PL_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;

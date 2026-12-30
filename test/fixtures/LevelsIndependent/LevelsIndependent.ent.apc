@@ -1,0 +1,13 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): two levels, a household and its women.
+// The second level is independent: a case can begin there. An empty name ends a roster.
+PROC GLOBAL
+
+PROC P_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;
+
+PROC C_NAME
+    if strip($) = "" then
+        endgroup;
+    endif;

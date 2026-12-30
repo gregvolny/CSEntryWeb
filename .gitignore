@@ -50,3 +50,6 @@ cspro-dev/**/.vs/
 cspro-dev/**/ipch/
 *.wasm
 *.data
+
+# the list of the files that a browser keeps, for a plain web server (npm run build:pwa)
+web/sw-files.js

@@ -1,0 +1,15 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: KEEP_DICT.KEEP_ID
+    conditions:
+      - questionText:
+          EN: <p>Any number. With 999 the engine asks a question before the next field.</p>
+  - name: KEEP_DICT.KEEP_TEXT
+    conditions:
+      - questionText:
+          EN: <p>Any text. The case is saved when it is accepted.</p>

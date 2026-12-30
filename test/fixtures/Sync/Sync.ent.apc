@@ -1,0 +1,45 @@
+// A test application of CSEntry Web (test/network-requests.test.mjs and test/syncapp.test.mjs use it). Its logic only has
+// functions, which a page of the test calls with CS.Logic.eval. They synchronize with a CSWeb server
+// as the logic of an application does, so the engine shows its progress window meanwhile.
+PROC GLOBAL
+
+// Connects to the server and disconnects again. Gives 1 when the connection was made.
+function numeric ConnectTo(string url)
+
+    numeric connected = syncconnect(CSWeb, url, "tester", "secret");
+
+    if connected then
+        syncdisconnect();
+    endif;
+
+    exit connected;
+
+end;
+
+// Connects to the server and asks it for the cases of the visits. Gives 1 when all went well.
+function numeric GetVisitsFrom(string url)
+
+    numeric received = 0;
+
+    if syncconnect(CSWeb, url, "tester", "secret") then
+        received = syncdata(GET, VISITS_DICT);
+        syncdisconnect();
+    endif;
+
+    exit received;
+
+end;
+
+// Asks the server for a newer version of this application. Gives 1 when all went well.
+function numeric UpdateFrom(string url)
+
+    numeric updated = 0;
+
+    if syncconnect(CSWeb, url, "tester", "secret") then
+        updated = syncapp();
+        syncdisconnect();
+    endif;
+
+    exit updated;
+
+end;

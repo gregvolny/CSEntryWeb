@@ -1,0 +1,27 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "COMMA",
+  "label": "Comma (decimal comma, from right to left)",
+  "dictionaries": [ { "type": "input", "path": "Comma.dcf", "parent": "Comma.fmf" } ],
+  "forms": [ "Comma.fmf" ],
+  "questionText": [ "Comma.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Comma.ent.apc" } ],
+  "messages": [ "Comma.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false,
+    "decimalMark": "comma"
+  }
+}

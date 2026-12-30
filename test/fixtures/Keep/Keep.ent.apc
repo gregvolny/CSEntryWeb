@@ -1,0 +1,24 @@
+// A test application of CSEntry Web (test/engine-defects.test.mjs and test/browser/defects.mjs use it).
+// A case is two fields, and it is saved when the second one is accepted. The functions are for a
+// page to call with CS.Logic.eval, which runs a function of the application for the page.
+PROC GLOBAL
+
+// saves a setting the way logic does, and gives what the settings hold afterwards
+function string KeepSetting(string settingName, string settingValue)
+    savesetting(settingName, settingValue);
+    exit loadsetting(settingName);
+end;
+
+// runs JavaScript in the engine (not in the page), and gives its result
+function string RunJs(string script)
+    exit JS.eval(script);
+end;
+
+PROC KEEP_TEXT
+
+preproc
+
+    // only for this number, so that a test chooses when the engine asks the page for something
+    if KEEP_ID = 999 then
+        KEEP_TEXT = maketext("answer %d", accept("Does the engine still ask?", "Yes", "No"));
+    endif;

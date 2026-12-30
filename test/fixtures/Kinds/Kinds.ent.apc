@@ -1,0 +1,131 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): a field of each kind, and
+// the windows that logic shows. The number in WHAT chooses the window; RESULT says what came of it.
+PROC GLOBAL
+
+list string towns;
+numeric answer;
+string typed;
+audio sound;
+
+function FillTowns()
+    towns.clear();
+    towns.add("Praia");
+    towns.add("Mindelo");
+    towns.add("Assomada");
+end;
+
+function MakePlaces()
+
+    if not loadcase(PLACES_DICT, "01") then
+        PLACE_ID = 1; PLACE_NAME = "Praia"; writecase(PLACES_DICT);
+        PLACE_ID = 2; PLACE_NAME = "Mindelo"; writecase(PLACES_DICT);
+        PLACE_ID = 3; PLACE_NAME = "Assomada"; writecase(PLACES_DICT);
+    endif;
+
+end;
+
+PROC RESULT
+
+preproc
+
+    // --- what asks the operator
+
+    if WHAT = 1 then
+        typed = prompt("A text", "first");
+        RESULT = maketext("[%s]", typed);
+
+    elseif WHAT = 2 then
+        typed = prompt("A number", "12", numeric);
+        RESULT = maketext("[%s]", typed);
+
+    elseif WHAT = 3 then
+        typed = prompt("In capitals", "", uppercase);
+        RESULT = maketext("[%s]", typed);
+
+    elseif WHAT = 4 then
+        typed = prompt("A secret", "", password);
+        RESULT = maketext("[%s]", typed);
+
+    elseif WHAT = 5 then
+        typed = prompt("Several lines", "one", multiline);
+        RESULT = maketext("[%s] %d", typed, length(typed));
+
+    elseif WHAT = 6 then
+        FillTowns();
+        answer = towns.show("The towns");
+        RESULT = maketext("show %d", answer);
+
+    elseif WHAT = 7 then
+        answer = accept("Which one?", "The first", "The second", "The third");
+        RESULT = maketext("accept %d", answer);
+
+    elseif WHAT = 8 then
+        answer = errmsg("Go on?") select("Yes", continue, "No", continue, "Later", continue);
+        RESULT = maketext("errmsg %d", answer);
+
+    elseif WHAT = 14 then
+        MakePlaces();
+        answer = selcase("Choose a place", PLACES_DICT, "");
+        RESULT = maketext("selcase %d %s", answer, strip(PLACE_NAME));
+
+    elseif WHAT = 16 then
+        errmsg("A message of one button");
+        RESULT = "errmsg";
+
+    elseif WHAT = 17 then
+        warning("A warning");
+        RESULT = "warning";
+
+    elseif WHAT = 18 then
+        editnote(T_MEMO);
+        RESULT = maketext("[%s]", getnote(T_MEMO));
+
+    elseif WHAT = 19 then
+        MakePlaces();
+        answer = selcase("Choose the places", PLACES_DICT, "") multiple(automark);
+        RESULT = maketext("selcase %d %s", answer, strip(PLACE_NAME));
+
+    // --- the network: nobody answers at port 9; the other address is what was typed in T_MEMO
+
+    elseif WHAT = 9 then
+        answer = syncconnect(CSWeb, "http://127.0.0.1:9/api");
+        RESULT = maketext("sync %d", answer);
+
+    elseif WHAT = 13 then
+        answer = syncconnect(CSWeb, strip(T_MEMO));
+        RESULT = maketext("sync %d", answer);
+
+        if answer then
+            syncdisconnect();
+        endif;
+
+    // --- what is shown in a window of its own; the names are those that a test installs with the application
+
+    elseif WHAT = 10 then
+        view("./page.html");
+        RESULT = "viewed";
+
+    elseif WHAT = 12 then
+        answer = view(KINDS_DICT);
+        RESULT = maketext("view %d", answer);
+
+    elseif WHAT = 23 then
+        answer = view(strip(T_MEMO));
+        RESULT = maketext("view %d", answer);
+
+    elseif WHAT = 21 then
+        sound.load("./sound.wav");
+        sound.play("Listen to the text of the consent");
+        RESULT = "played";
+
+    // --- other programs
+
+    elseif WHAT = 11 then
+        answer = execsystem("notepad.exe");
+        RESULT = maketext("execsystem %d", answer);
+
+    elseif WHAT = 22 then
+        answer = execsystem(maketext("browse:%s", strip(T_MEMO)));
+        RESULT = maketext("execsystem %d", answer);
+
+    endif;

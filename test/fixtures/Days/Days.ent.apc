@@ -1,0 +1,54 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): a form that comes again for each person,
+// with a line for each day on it; cases with a label and with letters in their key; boxes and colors on the forms.
+PROC GLOBAL
+
+// what logic knows of the days of a person, for a page that asks
+function string DaysOf(numeric person)
+
+    string days;
+    numeric day;
+
+    do day = 1 while day <= 4
+        if D_HOURS(person, day) = notappl then
+            days = days + "- ";
+        else
+            days = days + maketext("%d ", D_HOURS(person, day));
+        endif;
+    enddo;
+
+    DaysOf = strip(days);
+
+end;
+
+// lets logic move the people, for a page that asks
+function numeric MovePeople(string what, numeric person, numeric other)
+
+    if what = "delete" then
+        MovePeople = delete(PERSON_FORM(person));
+    elseif what = "insert" then
+        MovePeople = insert(PERSON_FORM(person));
+    elseif what = "sort" then
+        MovePeople = sort(PERSON_FORM using D_NAME);
+    elseif what = "swap" then
+        MovePeople = swap(PERSON_FORM, person, other);
+    endif;
+
+end;
+
+PROC STREET
+
+postproc
+
+    setcaselabel(DAYS_DICT, maketext("%s, %s %d", strip(STREET), strip(DY_AREA), DY_ID));
+
+PROC D_NAME
+
+    if strip(D_NAME) = "" then
+        endgroup;
+    endif;
+
+PROC D_SUM
+
+preproc
+
+    D_SUM = sum(D_HOURS);

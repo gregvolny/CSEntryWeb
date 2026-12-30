@@ -1,0 +1,11 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: LIMITS_DICT.LIMITS_ID
+    conditions:
+      - questionText:
+          EN: <p>The number chooses what the next field asks for (see the logic).</p>

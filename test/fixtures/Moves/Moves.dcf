@@ -1,0 +1,76 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "name": "MOVES_DICT",
+  "labels": [ { "text": "Moves" } ],
+  "readOptimization": true,
+  "recordType": { "start": 1, "length": 1 },
+  "defaults": { "decimalMark": true, "zeroFill": false },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "MOVES_LEVEL",
+      "labels": [ { "text": "Moves" } ],
+      "ids": {
+        "items": [
+          {
+            "name": "MV_ID",
+            "labels": [ { "text": "Number" } ],
+            "contentType": "numeric",
+            "length": 2,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "PERSON_REC",
+          "labels": [ { "text": "Persons" } ],
+          "recordType": "1",
+          "occurrences": { "required": false, "maximum": 6 },
+          "items": [
+            { "name": "P_NAME", "labels": [ { "text": "Name" } ], "contentType": "alpha", "length": 8 },
+            { "name": "P_AGE", "labels": [ { "text": "Age" } ], "contentType": "numeric", "length": 2 },
+            { "name": "P_JOB", "labels": [ { "text": "Job" } ], "contentType": "alpha", "length": 8 },
+            { "name": "P_HOURS", "labels": [ { "text": "Hours" } ], "contentType": "numeric", "length": 2 }
+          ]
+        },
+        {
+          "name": "END_REC",
+          "labels": [ { "text": "End" } ],
+          "recordType": "2",
+          "occurrences": { "required": true, "maximum": 1 },
+          "items": [
+            {
+              "name": "P_LAST",
+              "labels": [ { "text": "Visitors" } ],
+              "contentType": "numeric",
+              "length": 1,
+              "valueSets": [
+                {
+                  "name": "P_LAST_VS1",
+                  "labels": [ { "text": "P_LAST" } ],
+                  "values": [
+                    {
+                      "labels": [ { "text": "Nobody" } ],
+                      "textColor": "#006400",
+                      "pairs": [ { "value": "1" } ]
+                    },
+                    {
+                      "labels": [ { "text": "Somebody" } ],
+                      "textColor": "#C00000",
+                      "pairs": [ { "value": "2" } ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "name": "P_END", "labels": [ { "text": "End" } ], "contentType": "numeric", "length": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

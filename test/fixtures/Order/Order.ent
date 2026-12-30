@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "ORDER",
+  "label": "Order (the operator chooses the order)",
+  "dictionaries": [ { "type": "input", "path": "Order.dcf", "parent": "Order.fmf" } ],
+  "forms": [ "Order.fmf" ],
+  "questionText": [ "Order.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Order.ent.apc" } ],
+  "messages": [ "Order.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true, "autoSaveMinutes": 1 },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

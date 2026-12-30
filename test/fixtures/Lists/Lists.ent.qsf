@@ -1,0 +1,17 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+questions:
+  - name: LISTS_DICT.LI_ID
+    conditions:
+      - questionText:
+          EN: <p>The number of the case</p>
+        helpText:
+          EN: <p>It has three digits</p>
+  - name: LISTS_DICT.PLACE
+    conditions:
+      - questionText:
+          EN: <p>Where is that?</p>

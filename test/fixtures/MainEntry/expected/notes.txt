@@ -1,0 +1,38 @@
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=notes-listing
+notes-listing | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+notes-listing | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+notes-listing |   at L_HHCODE occurrence 1
+notes-listing |   at L_CLUSTER occurrence 1
+notes-listing |   at L_STATUS occurrence 1
+notes-listing |   at L_HEAD_NAME occurrence 1
+notes-listing |   at LV_DATE occurrence 1
+notes-listing | L3 preproc member 1 LM_LINE=notappl of L_HHCODE=[HH00000007] currentkey=[HH00000007]
+notes-listing |   at LM_LINE occurrence 1
+notes-listing |   at LM_NAME occurrence 1
+notes-listing |   at LM_AGE occurrence 1
+notes-listing | L3 postproc LM_LINE=1 LM_NAME=[Member 1 of HH00000007] LM_AGE=21
+notes-listing | L3 endlevel after 1 members
+notes-listing | L2 postproc key=[] currentkey=[HH00000007] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000007] L_HEAD_NAME=[Head of HH00000007] members=1
+notes-listing | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=note-outside
+note-outside | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[]
+note-outside | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+note-outside |   at L_HHCODE occurrence 1
+note-outside |   at L_CLUSTER occurrence 1
+note-outside |   at L_STATUS occurrence 1
+note-outside |   at L_HEAD_NAME occurrence 1
+note-outside |   system message 10121: SF_NAME is on level 'SAMPLING_FRAME_LEVEL', which is not part of the case being processed (a case of level 'LISTING_LEVEL')
+note-outside |   system message 10121: SF_NAME is on level 'SAMPLING_FRAME_LEVEL', which is not part of the case being processed (a case of level 'LISTING_LEVEL')
+note-outside |   getnote(SF_NAME)=[]
+note-outside |   at LV_DATE occurrence 1
+note-outside | L3 endlevel after 0 members
+note-outside | L2 postproc key=[] currentkey=[HH00000008] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000008] L_HEAD_NAME=[Head of HH00000008] members=0
+note-outside | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 4>] label=[] partial=0 key(frame)=[] key(listing)=[]
+cases:
+case HH00000007 of level 2
+  note on L_HEAD_NAME: note on the head of the household
+  note on LM_NAME of 01: note on the name of member 1
+  level 2: l_hhcode=HH00000007 | listing_rec l_cluster=49, l_status=1, l_head_name=Head of HH00000007
+    level 3: lm_line=1 | listing_member_rec lm_name=Member 1 of HH00000007, lm_age=21
+case HH00000008 of level 2
+  level 2: l_hhcode=HH00000008 | listing_rec l_cluster=50, l_status=1, l_head_name=Head of HH00000008

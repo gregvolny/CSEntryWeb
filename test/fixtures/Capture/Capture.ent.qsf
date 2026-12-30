@@ -1,0 +1,19 @@
+---
+fileType: Question Text
+version: CSPro 8.1
+languages:
+  - name: EN
+    label: English
+  - name: FR
+    label: Français
+questions:
+  - name: CAPTURE_DICT.VISIT_ID
+    conditions:
+      - questionText:
+          EN: <p>The number of the visit</p>
+          FR: <p>Le numéro de la visite</p>
+  - name: CAPTURE_DICT.PHOTO_RESULT
+    conditions:
+      - questionText:
+          EN: <p>A photograph of the house</p>
+          FR: <p>Une photographie de la maison</p>

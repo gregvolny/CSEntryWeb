@@ -1,0 +1,29 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "KINDS",
+  "label": "Kinds (kinds of fields)",
+  "dictionaries": [
+    { "type": "input", "path": "Kinds.dcf", "parent": "Kinds.fmf" },
+    { "type": "external", "path": "Places.dcf", "parent": "" }
+  ],
+  "forms": [ "Kinds.fmf" ],
+  "questionText": [ "Kinds.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Kinds.ent.apc" } ],
+  "messages": [ "Kinds.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

@@ -1,0 +1,70 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it), in which the operator leads: persons who
+// are numbered by themselves, goods whose number a field says, lines that logic fills in, names or hides, a value that
+// lasts from one case to the next, letters that logic makes small and large, and a button that moves the case.
+PROC GLOBAL
+
+array numeric begun(1) save;
+
+function GoToLast()
+    move to LAST;
+end;
+
+PROC LN_ID
+
+preproc
+
+    userbar(clear);
+    userbar(add button, "Last", GoToLast);
+    userbar(show);
+
+postproc
+
+    setproperty("WindowTitle", maketext("Lines of case %d", LN_ID));
+
+PROC VISITS
+
+preproc
+
+    if visualvalue(VISITS) = notappl then
+        // (before the first case it has none)
+        if special(begun(1)) then
+            begun(1) = 0;
+        endif;
+
+        begun(1) = begun(1) + 1;
+        VISITS = begun(1);
+    endif;
+
+PROC WIDE
+
+preproc
+
+    WIDE = tonumber(getproperty("MaxDisplayWidth"));
+
+PROC SMALL
+
+preproc
+
+    SMALL = tolower(NAME);
+
+PROC LARGE
+
+preproc
+
+    LARGE = toupper(SMALL);
+
+PROC P_NAME
+
+    if strip(P_NAME) = "GONE" then
+        hideocc(PERSON_REC_ROSTER);
+    endif;
+
+PROC GOODS
+
+    setocclabel(GOODS_REC_ROSTER(1), "Bread");
+    setocclabel(GOODS_REC_ROSTER(2), "");
+
+    if GOODS >= 4 then
+        G_NAME(GOODS) = "SALT";
+        G_PRICE(GOODS) = 12;
+    endif;

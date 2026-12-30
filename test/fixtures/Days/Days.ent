@@ -1,0 +1,26 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "application",
+  "type": "entry",
+  "name": "DAYS",
+  "label": "Days (a form for each person, with a line for each day)",
+  "dictionaries": [ { "type": "input", "path": "Days.dcf", "parent": "Days.fmf" } ],
+  "forms": [ "Days.fmf" ],
+  "questionText": [ "Days.ent.qsf" ],
+  "code": [ { "type": "main", "path": "Days.ent.apc" } ],
+  "messages": [ "Days.ent.mgf" ],
+  "logicSettings": {
+    "version": 2,
+    "caseSensitive": { "symbols": false },
+    "actionInvoker": { "accessFromExternalCaller": "promptIfNoValidAccessToken", "convertResultsForLogic": true }
+  },
+  "properties": {
+    "askOperatorId": false,
+    "partialSave": { "operatorEnabled": true },
+    "showEndCaseMessage": false,
+    "showQuestionText": true,
+    "htmlDialogs": true,
+    "useHtmlComponentsInsteadOfNativeVersions": false
+  }
+}

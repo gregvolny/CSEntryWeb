@@ -1,0 +1,13 @@
+[Run Information]
+Version=CSPro 8.1
+AppType=Entry
+
+[DataEntryInit]
+ShowInApplicationListing=Always
+
+[Files]
+Application=.\Sync.pen
+InputData=.\Sync Data.csdb
+
+[ExternalFiles]
+VISITS_DICT=.\Visits.csdb

@@ -1,0 +1,120 @@
+// A test application of CSEntry Web (test/fixtures/README.md says who uses it): rosters whose lines logic itself moves, for a
+// page that asks. In Moves.ent the application leads, in MovesFree.ent the operator.
+PROC GLOBAL
+
+// what logic knows of a line, and what it does with the lines
+function string Person(numeric line)
+
+    string text = strip(P_NAME(line));
+
+    if P_AGE(line) <> notappl then
+        text = text + maketext(" %d", P_AGE(line));
+    endif;
+
+    if strip(P_JOB(line)) <> "" then
+        text = text + " " + strip(P_JOB(line));
+    endif;
+
+    if P_HOURS(line) <> notappl then
+        text = text + maketext(" %d", P_HOURS(line));
+    endif;
+
+    Person = strip(text);
+
+end;
+
+function numeric MovePeople(string what, numeric line, numeric other)
+
+    if what = "delete" then
+        MovePeople = delete(PERSON_REC_ROSTER(line));
+    elseif what = "insert" then
+        MovePeople = insert(PERSON_REC_ROSTER(line));
+    elseif what = "sort" then
+        MovePeople = sort(PERSON_REC_ROSTER using P_AGE);
+    elseif what = "swap" then
+        MovePeople = swap(PERSON_REC_ROSTER, line, other);
+    endif;
+
+end;
+
+function string Visitor(numeric line)
+
+    string text = strip(V_NAME(line));
+
+    if V_AGE(line) <> notappl then
+        text = text + maketext(" %d", V_AGE(line));
+    endif;
+
+    if strip(V_JOB(line)) <> "" then
+        text = text + " " + strip(V_JOB(line));
+    endif;
+
+    if V_HOURS(line) <> notappl then
+        text = text + maketext(" %d", V_HOURS(line));
+    endif;
+
+    Visitor = strip(text);
+
+end;
+
+function numeric MoveVisitors(string what, numeric line, numeric other)
+
+    if what = "delete" then
+        MoveVisitors = delete(VISITOR_REC_ROSTER(line));
+    elseif what = "insert" then
+        MoveVisitors = insert(VISITOR_REC_ROSTER(line));
+    elseif what = "sort" then
+        MoveVisitors = sort(VISITOR_REC_ROSTER using V_AGE);
+    elseif what = "swap" then
+        MoveVisitors = swap(VISITOR_REC_ROSTER, line, other);
+    endif;
+
+end;
+
+PROC P_NAME
+
+    // an empty name says that there is nobody else
+    if strip(P_NAME) = "" then
+        endgroup;
+    endif;
+
+PROC P_AGE
+
+postproc
+
+    // a child has no job
+    if P_AGE < 10 then
+        skip to next P_NAME;
+    endif;
+
+PROC P_LAST
+
+postproc
+
+    // the visitors have forms of their own
+    if P_LAST = 2 then
+        enter VISITORS_FF;
+    endif;
+
+PROC V_NAME
+
+    // an empty name says that there is nobody else
+    if strip(V_NAME) = "" then
+        endgroup;
+    endif;
+
+PROC V_AGE
+
+postproc
+
+    // a child has no job
+    if V_AGE < 10 then
+        skip to next V_NAME;
+    endif;
+
+PROC V_LAST
+
+postproc
+
+    // (CSPro writes the main case by itself, but not this one)
+    writecase(VISITORS_DICT);

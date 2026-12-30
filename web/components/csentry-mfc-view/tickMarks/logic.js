@@ -161,13 +161,6 @@ function computeShouldShowTickMarks({ isNumeric, captureType, isArabic, isMultil
         console.log('[TickMarks] Numeric field, SHOW tick marks');
         return true;
     }
-
-    // If the engine provides the 'tickmarks' property, use it.
-    // This property is computed on the server side using the exact MFC logic.
-    if (tickmarksProperty !== null && tickmarksProperty !== undefined) {
-        console.log('[TickMarks] Using engine provided tickmarks property:', tickmarksProperty);
-        return tickmarksProperty;
-    }
     
     // ALPHA FIELDS below this point
     
@@ -176,73 +169,22 @@ function computeShouldShowTickMarks({ isNumeric, captureType, isArabic, isMultil
         console.log('[TickMarks] Arabic font detected, NO tick marks');
         return false;
     }
-
-    // MFC Rule: UseUnicodeTextBox = Alpha + TextBox capture type => NO tick marks
-    // If the engine explicitly tells us to use Unicode Text Box, then NO tick marks
-    if (useUnicodeTextBox) {
-        console.log('[TickMarks] useUnicodeTextBox=true, NO tick marks');
-        return false;
+    
+    // TRUST THE ENGINE: The WASM engine correctly computes tickmarks based on MFC logic:
+    // From WASMBindings.cpp line 401: showTickmarks = isNumeric || (!useUnicodeTextBox && !isArabicFont)
+    // From Field.cpp line 396: useUnicodeTextBox = (Alpha && CaptureType::TextBox)
+    // Therefore:
+    //   - Numeric: always true (handled above)
+    //   - Alpha + TextBox: useUnicodeTextBox=true, so tickmarks=false
+    //   - Alpha + other captures: useUnicodeTextBox=false, so tickmarks=true
+    if (tickmarksProperty !== null && tickmarksProperty !== undefined) {
+        console.log('[TickMarks] Using engine computed tickmarks (correct per MFC logic):', tickmarksProperty);
+        return tickmarksProperty;
     }
     
-    // Normalize captureType to handle both integer and string values
-    // From WASMBindings.cpp:
-    //   - getCurrentPage fields: captureType is integer (0, 1, 2, 3, 4, ...)
-    //   - convertField (roster columns): captureType is string ("TextBox", "CheckBox", ...)
-    const ct = captureType;
-    
-    // Check for TextBox capture type (integer 0 or string "TextBox" or undefined/null)
-    const isTextBoxCapture = ct === CAPTURE_TYPES.TextBox || 
-                             ct === 0 || 
-                             ct === 'TextBox' ||
-                             ct === undefined ||
-                             ct === null;
-    
-    // Check for CheckBox capture type (integer 2 or string "CheckBox")
-    const isCheckBox = ct === CAPTURE_TYPES.CheckBox || ct === 2 || ct === 'CheckBox';
-    
-    // Check for RadioButton capture type (integer 1 or string "RadioButton")
-    const isRadioButton = ct === CAPTURE_TYPES.RadioButton || ct === 1 || ct === 'RadioButton';
-    
-    // Check for DropDown capture type (integer 3 or string "DropDown")
-    const isDropDown = ct === CAPTURE_TYPES.DropDown || ct === 3 || ct === 'DropDown';
-    
-    // Check for ComboBox capture type (integer 4 or string "ComboBox")
-    const isComboBox = ct === CAPTURE_TYPES.ComboBox || ct === 4 || ct === 'ComboBox';
-    
-    console.log('[TickMarks] captureType:', ct, 'isTextBox:', isTextBoxCapture, 'isCheckBox:', isCheckBox, 'isRadioButton:', isRadioButton);
-    
-    // Alpha + CheckBox = SHOW tick marks (regardless of useUnicodeTextBox)
-    if (isCheckBox) {
-        console.log('[TickMarks] Alpha + CheckBox capture, SHOW tick marks');
-        return true;
-    }
-    
-    // Alpha + RadioButton = SHOW tick marks (regardless of useUnicodeTextBox)
-    if (isRadioButton) {
-        console.log('[TickMarks] Alpha + RadioButton capture, SHOW tick marks');
-        return true;
-    }
-    
-    // Alpha + DropDown = SHOW tick marks (regardless of useUnicodeTextBox)
-    if (isDropDown) {
-        console.log('[TickMarks] Alpha + DropDown capture, SHOW tick marks');
-        return true;
-    }
-    
-    // Alpha + ComboBox = SHOW tick marks (regardless of useUnicodeTextBox)
-    if (isComboBox) {
-        console.log('[TickMarks] Alpha + ComboBox capture, SHOW tick marks');
-        return true;
-    }
-    
-    // Alpha + TextBox (single or multiline) = NO tick marks
-    if (isTextBoxCapture) {
-        console.log('[TickMarks] Alpha + TextBox capture (multiline=' + isMultiline + '), NO tick marks');
-        return false;
-    }
-    
+    // Fallback if engine doesn't provide tickmarks (shouldn't happen)
     // For any other capture type, default to no tick marks
-    console.log('[TickMarks] Alpha field with unknown capture type ' + ct + ', NO tick marks');
+    console.log('[TickMarks] No tickmarks property from engine, defaulting to false');
     return false;
 }
 

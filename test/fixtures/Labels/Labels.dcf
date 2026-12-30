@@ -1,0 +1,244 @@
+{
+  "software": "CSPro",
+  "version": 8.1,
+  "fileType": "dictionary",
+  "languages": [
+    {
+      "name": "EN",
+      "label": "English"
+    },
+    {
+      "name": "FR",
+      "label": "Français"
+    }
+  ],
+  "name": "LABELS_DICT",
+  "labels": [
+    {
+      "text": "Labels"
+    },
+    {
+      "text": "Étiquettes",
+      "language": "FR"
+    }
+  ],
+  "readOptimization": true,
+  "recordType": {
+    "start": 1,
+    "length": 1
+  },
+  "defaults": {
+    "decimalMark": true,
+    "zeroFill": false
+  },
+  "relativePositions": true,
+  "levels": [
+    {
+      "name": "LABELS_LEVEL",
+      "labels": [
+        {
+          "text": "Labels"
+        },
+        {
+          "text": "Étiquettes",
+          "language": "FR"
+        }
+      ],
+      "ids": {
+        "items": [
+          {
+            "name": "LB_ID",
+            "labels": [
+              {
+                "text": "Number"
+              },
+              {
+                "text": "Numéro",
+                "language": "FR"
+              }
+            ],
+            "contentType": "numeric",
+            "length": 3,
+            "start": 2,
+            "zeroFill": true
+          }
+        ]
+      },
+      "records": [
+        {
+          "name": "HEAD_REC",
+          "labels": [
+            {
+              "text": "Head"
+            },
+            {
+              "text": "Chef",
+              "language": "FR"
+            }
+          ],
+          "recordType": "1",
+          "occurrences": {
+            "required": true,
+            "maximum": 1
+          },
+          "items": [
+            {
+              "name": "NAME",
+              "labels": [
+                {
+                  "text": "Name"
+                },
+                {
+                  "text": "Nom",
+                  "language": "FR"
+                }
+              ],
+              "contentType": "alpha",
+              "length": 10
+            },
+            {
+              "name": "TONGUE",
+              "labels": [
+                {
+                  "text": "Language"
+                },
+                {
+                  "text": "Langue",
+                  "language": "FR"
+                }
+              ],
+              "contentType": "numeric",
+              "length": 1
+            },
+            {
+              "name": "SCORE",
+              "labels": [
+                {
+                  "text": "Score"
+                },
+                {
+                  "text": "Note",
+                  "language": "FR"
+                }
+              ],
+              "contentType": "numeric",
+              "length": 2,
+              "occurrences": {
+                "maximum": 3,
+                "labels": [
+                  {
+                    "occurrence": 1,
+                    "labels": [
+                      {
+                        "text": "Reading"
+                      },
+                      {
+                        "text": "Lecture",
+                        "language": "FR"
+                      }
+                    ]
+                  },
+                  {
+                    "occurrence": 2,
+                    "labels": [
+                      {
+                        "text": "Writing"
+                      },
+                      {
+                        "text": "Écriture",
+                        "language": "FR"
+                      }
+                    ]
+                  },
+                  {
+                    "occurrence": 3,
+                    "labels": [
+                      {
+                        "text": "Counting"
+                      },
+                      {
+                        "text": "Calcul",
+                        "language": "FR"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PERSON_REC",
+          "labels": [
+            {
+              "text": "Persons"
+            },
+            {
+              "text": "Personnes",
+              "language": "FR"
+            }
+          ],
+          "recordType": "2",
+          "occurrences": {
+            "required": false,
+            "maximum": 3,
+            "labels": [
+              {
+                "occurrence": 1,
+                "labels": [
+                  {
+                    "text": "First"
+                  },
+                  {
+                    "text": "Premier",
+                    "language": "FR"
+                  }
+                ]
+              },
+              {
+                "occurrence": 2,
+                "labels": [
+                  {
+                    "text": "Second"
+                  },
+                  {
+                    "text": "Deuxième",
+                    "language": "FR"
+                  }
+                ]
+              },
+              {
+                "occurrence": 3,
+                "labels": [
+                  {
+                    "text": "Third"
+                  },
+                  {
+                    "text": "Troisième",
+                    "language": "FR"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "name": "P_NAME",
+              "labels": [
+                {
+                  "text": "Name"
+                },
+                {
+                  "text": "Nom",
+                  "language": "FR"
+                }
+              ],
+              "contentType": "alpha",
+              "length": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

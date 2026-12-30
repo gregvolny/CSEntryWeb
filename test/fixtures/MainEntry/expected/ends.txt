@@ -1,0 +1,17 @@
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=endlevel-root-head
+endlevel-root-head | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+endlevel-root-head | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+endlevel-root-head | L2 endlevel at the head of the root
+endlevel-root-head | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 1>] label=[] partial=0 key(frame)=[] key(listing)=[]
+start: Application=MainEntry.pen, StartMode=Add, StartLevel=LISTING_LEVEL, Parameter=endlevel-root-field
+endlevel-root-field | L0 preproc mode=1 key=[] currentkey=[          ] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[]
+endlevel-root-field | L2 preproc key=[] currentkey=[          ] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[] frame ID_CLUSTER=notappl SF_NAME=[]
+endlevel-root-field |   at L_HHCODE occurrence 1
+endlevel-root-field |   at L_CLUSTER occurrence 1
+endlevel-root-field |   at L_STATUS occurrence 1
+endlevel-root-field |   endlevel in the postproc of L_STATUS
+endlevel-root-field | L2 postproc key=[] currentkey=[HH00000011] uuid=[<uuid 2>] label=[] partial=0 key(frame)=[] key(listing)=[] L_HHCODE=[HH00000011] L_HEAD_NAME=[] members=0
+endlevel-root-field | L0 postproc key=[] currentkey=[          ] uuid=[<uuid 3>] label=[] partial=0 key(frame)=[] key(listing)=[]
+cases:
+case HH00000011 of level 2
+  level 2: l_hhcode=HH00000011 | listing_rec l_cluster=53, l_status=1

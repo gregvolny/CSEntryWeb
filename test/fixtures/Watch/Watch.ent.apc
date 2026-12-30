@@ -1,0 +1,11 @@
+// A test application of CSEntry Web (test/fixtures/README.md says which tests use it). Its second field
+// starts a watch of the position: an action of CSPro-DS that runs in a thread of its own. The engine in
+// the browser has one thread, so CSEntry Web refuses the action: the operator sees why, and the case
+// goes on.
+PROC GLOBAL
+
+PROC WATCH_RESULT
+
+preproc
+
+    WATCH_RESULT = maketext("watch %s", CS.Geolocation.watchPosition(channel := "position", interval := 2000));

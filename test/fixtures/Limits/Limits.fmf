@@ -1,0 +1,65 @@
+[FormFile]
+Version=CSPro 8.0
+Name=LIMITS_FF
+Label=Limits
+DefaultTextFont=-013 0000 0000 0000 0700 0000 0000 0000 0000 0000 0000 0000 0000 Arial
+FieldEntryFont=0018 0000 0000 0000 0600 0000 0000 0000 0000 0000 0000 0000 0000 Courier New
+Type=SystemControlled
+
+[Dictionaries]
+File=.\Limits.dcf
+
+[Form]
+Name=FORM000
+Label=Limits
+Level=1
+Size=900,130
+
+Item=LIMITS_ID
+Item=LIMITS_RESULT
+Item=LIMITS_COMMENT
+
+[EndForm]
+
+[Level]
+Name=LIMITS_LEVEL
+Label=Limits
+
+[Group]
+Required=Yes
+Name=IDS0_EDT
+Label=(Id Items)
+Form=1
+Max=1
+
+[Field]
+Name=LIMITS_ID
+Position=200,20,248,40
+Item=LIMITS_ID,LIMITS_DICT
+Form=1
+
+[Text]
+Position=20,22,180,38
+Text=What to ask for
+
+[Field]
+Name=LIMITS_RESULT
+Position=200,50,880,70
+Item=LIMITS_RESULT,LIMITS_DICT
+Form=1
+
+[Text]
+Position=20,52,180,68
+Text=What the application got
+
+[Field]
+Name=LIMITS_COMMENT
+Position=200,80,680,100
+Item=LIMITS_COMMENT,LIMITS_DICT
+Form=1
+
+[Text]
+Position=20,82,180,98
+Text=Comment
+
+[EndGroup]
